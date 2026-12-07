@@ -1,5 +1,5 @@
 // 다섯 해 — 오프라인 서비스 워커. 앱을 고치면 VERSION을 올려 주세요.
-const VERSION = 'daseot-hae-v3';
+const VERSION = 'daseot-hae-v4';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './gowun-batang-700.woff2',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 

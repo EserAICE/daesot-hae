@@ -1,7 +1,5 @@
 # 다섯 해 · 5년 일기
 
-육아 다이어리(율이 재이)는 `yuljae/` 폴더에 있습니다: https://eseraice.github.io/daesot-hae/yuljae/
-
 영어판(Five Years)은 `en/` 폴더에 있습니다: https://eseraice.github.io/daesot-hae/en/
 
 같은 날짜를 다섯 해 동안 기록하는 5년 일기 앱(PWA)입니다.
