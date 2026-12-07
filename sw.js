@@ -1,5 +1,5 @@
 // 다섯 해 — 오프라인 서비스 워커. 앱을 고치면 VERSION을 올려 주세요.
-const VERSION = 'daseot-hae-v2';
+const VERSION = 'daseot-hae-v3';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './gowun-batang-700.woff2',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
@@ -15,8 +15,8 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   const url = new URL(req.url);
-  // 영어판(/en/)은 자기 서비스 워커가 맡습니다.
-  if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.includes('/en/')) return;
+  // 영어판(/en/)과 육아 다이어리(/yuljae/)는 각자 서비스 워커가 맡습니다.
+  if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.includes('/en/') || url.pathname.includes('/yuljae/')) return;
   const key = req.mode === 'navigate' ? './index.html' : req;
   e.respondWith(caches.open(VERSION).then(async cache => {
     const hit = await cache.match(key, { ignoreSearch: true });
