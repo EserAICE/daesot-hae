@@ -81,6 +81,14 @@ textarea{display:block;width:100%;min-height:96px;resize:none;overflow:hidden;bo
 textarea:focus{outline:none}
 textarea::placeholder{color:var(--mute);opacity:.75}
 .lock{min-height:64px;display:flex;align-items:center;color:var(--mute);font-size:14px;margin-top:4px;background-image:linear-gradient(transparent 31px,var(--line) 31px);background-size:100% 32px}
+.clue{background:var(--paper);border-radius:18px;padding:16px 16px 14px;margin-bottom:12px;box-shadow:inset 4px 0 0 var(--acc)}
+.clue .lb2{font-size:12px;font-weight:700;color:var(--acc-ink)}
+.clue p.qq{margin:4px 0 12px;font-size:19px;line-height:1.45;font-weight:600;text-wrap:balance}
+.clue .btns{margin-top:0}
+.btn.sm{height:40px;font-size:14px;padding:0 14px}
+.q{display:flex;gap:8px;align-items:flex-start;margin:8px 0 0;font-size:14px;line-height:1.5;color:var(--mute)}
+.q b{color:var(--ink)}.q span{flex:1}
+.q button{border:0;background:none;color:var(--mute);width:36px;height:36px;margin:-8px -10px -8px 0;font-size:18px}
 .card.fut{background:transparent;box-shadow:inset 0 0 0 1px var(--rule)}
 .att{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .th{width:68px;height:68px;border-radius:12px;overflow:hidden;border:0;background:var(--chip);padding:0;position:relative;flex:none}
@@ -206,6 +214,10 @@ const years=()=>[0,1,2,3,4].map(i=>startYear+i);
 const yc=y=>`var(--y${((y-startYear)%5+5)%5})`;
 const kind=f=>(f.type||'').startsWith('image/')?'img':(f.type||'').startsWith('video/')?'vid':'doc';
 const ext=n=>(/\.([a-z0-9]{1,5})$/i.exec(n||'')||[,'FILE'])[1].toUpperCase();
+const PROMPTS=["Did you enjoy what you had for lunch today?", "What was the most delicious thing you ate today?", "Did you drink enough water today?", "When did your body feel lightest today?", "Did you sleep well last night? Did you dream?", "Where in your body did you feel most tired today?", "What did you notice while walking today?", "Did you have a quiet moment with coffee or tea today?", "Did you share a meal with someone today? What did you talk about?", "What was dinner tonight, and who made it?", "Did you break a sweat today?", "What is one thing you did for your body today?", "What food are you craving right now?", "How much do you think you walked today?", "Where or how were you most comfortable today?", "What upset you the most today?", "When did you laugh the hardest today?", "Did you lose your temper or raise your voice today?", "What moment warmed your heart today?", "Was anything making you anxious or worried today?", "If today were weather, what would it be?", "If today were a colour, what would it be?", "What wore you out the most today?", "Were you quietly moved by something today?", "Was there something you held back from saying today?", "Was there a moment today when you almost cried?", "What feeling did you have most today?", "Did anything make you excited today?", "What made your heart feel lighter today?", "Did you envy anyone or anything today?", "Is there one choice from today you regret?", "When were you proud of yourself today?", "If you got irritated today, what was the real reason?", "On a scale of 1 to 10, how was your mood today?", "Who made you smile today?", "Which call or message from today stays with you most?", "Who did you thank today?", "Is there someone you didn't get to thank today?", "What do you remember from a conversation with family today?", "Did you meet anyone new today?", "Who came to mind today after a long time?", "Did someone compliment you today?", "Did you help someone today?", "Did someone disappoint you today?", "Who did you talk with the longest today?", "Is there someone you wanted to contact today but didn't?", "What did a child or someone close to you say today that you want to remember?", "Did someone's expression stay with you today?", "Is there something you'd like to apologise for today?", "What was the nicest thing anyone said to you today?", "What did you say today that you're glad you said?", "Who made you feel supported today?", "Who have you been thinking about most lately?", "Did someone stand up for you today?", "What did you laugh about with someone today?", "When were you most focused today?", "What did you finish today that you're proud of?", "Did you put something off today? Why?", "What is one new thing you learned today?", "Did you make a mistake today? What did it teach you?", "What took up most of your time today?", "What was the most worthwhile hour of your day?", "What was the hardest moment at work today?", "Did you read or see a sentence today that stuck with you?", "Did you have to make a decision today?", "Name three things you did well today.", "Did you learn something from someone today?", "What went to plan today, and what didn't?", "Did you try something for the first time today?", "When did you think \"I'm good at this\" today?", "What are three things you're grateful for today?", "What was the most beautiful thing you saw today?", "Did a song stay with you today?", "Did you buy something for yourself today?", "What was the best smell or scent of your day?", "Did you look up at the sky today? What was it like?", "What good thing happened by chance today?", "What scene today did you wish you'd photographed?", "Did you have a little luck today?", "Did you have time alone today? What did you do with it?", "What small thing made you smile today?", "When did you feel most at peace today?", "When did you think \"this is enough\" today?", "Did you notice something today you usually take for granted?", "What part of today were you most looking forward to?", "Where did you spend the most time today?", "Did you go somewhere new today?", "What was your first thought when you woke up?", "Before you sleep, which scene from today stays with you?", "What did you do while getting from place to place today?", "What did the view from your window look like today?", "Did the weather affect your mood today?", "When did time fly today, and when did it drag?", "Sum up today in one sentence.", "If today had a title, what would it be?", "A year from now, which scene from today will you remember?", "Which shop or place you stopped by today do you remember?", "How did you feel when you got home today?", "What did you think about most today?", "What has been bringing you the most joy lately?", "What is your biggest worry these days?", "What do you need most right now?", "What would you say to yourself today?", "What were you doing on this day a year ago?", "Have you picked up a new habit lately?", "What is one habit you'd like to drop?", "When did you feel most like yourself today?", "When did you not feel like yourself today?", "Is there something you're waiting for these days?", "What do you want most right now?", "What phrase do you find yourself saying most lately?", "Was there a moment today when you weren't honest with yourself?", "Who makes you happiest right now?", "What is one thing you want to do before this year ends?", "What is keeping you going these days?", "What kind of person did you want to be today?", "What have you been watching or reading most lately?", "What is the most recent photo in your camera roll?", "What are you glad you didn't do today?", "What money did you spend best today?", "What time or money felt wasted today?", "What does rest look like for you these days?", "If you praised yourself for today, what would you praise?", "Did you make a quiet promise to yourself today?", "What is one thing you want to do tomorrow?", "What would you ask of tomorrow's you?", "Which day this week are you looking forward to most?", "If you could live today again, what would you change?", "What do you want to do this coming weekend?", "Five years from today, where will you be and what will you be doing?", "What do you want to tell someone tomorrow?", "What season or day are you looking forward to most?", "What was the most memorable moment with the children today?", "Did the children do something new today?", "What were you most grateful to your family for today?", "What look or words with your partner or family do you remember from today?", "Did you think of your parents today?", "When was home at its noisiest today?", "What did you say to a child today that you'd say again, or take back?", "If you kept one family photo from today, what would it show?", "What sound from today do you remember?", "What did you touch today that you still remember?", "When were you warmest, or coldest, today?", "Did you like what you wore today?", "What did you look at the longest today?", "What surprised you today?", "If something funny happened today, write it down before you forget.", "What news did you hear today that stays with you?", "Did anything you saw or heard today weigh on your mind?", "Did you witness someone's kindness today?"];
+const clueShift={};
+const doy=(m,d)=>Math.round((new Date(2024,m-1,d)-new Date(2024,0,0))/864e5);
+const clueFor=(m,d)=>PROMPTS[(doy(m,d)*47+(clueShift[m+'-'+d]||0)*61)%PROMPTS.length];
 const isKey=k=>/^\d{4}-\d\d-\d\d$/.test(k);
 const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)).replace(/-/g,'').slice(0,20);
 const mb=b=>b>=1073741824?(b/1073741824).toFixed(1)+'GB':(b/1048576).toFixed(b<1048576*10?1:0)+'MB';
@@ -220,7 +232,7 @@ const idb=(()=>{let dp;
     all:async s=>{const d=await open();return new Promise((res,rej)=>{const out=[];const c=d.transaction(s).objectStore(s).openCursor();c.onsuccess=()=>{const cu=c.result;if(cu){out.push([cu.key,cu.value]);cu.continue()}else res(out)};c.onerror=()=>rej(c.error)})}};
 })();
 async function saveEntry(k){const e=entries.get(k);
-  try{if(!has(e)){await idb.del('entries',k);entries.delete(k)}else await idb.put('entries',k,{text:e.text,files:e.files,updatedAt:e.updatedAt});setSt(k,'Saved');paintStrip()}
+  try{if(!has(e)&&!e.prompt){await idb.del('entries',k);entries.delete(k)}else await idb.put('entries',k,{text:e.text,files:e.files,updatedAt:e.updatedAt,prompt:e.prompt||''});setSt(k,'Saved');paintStrip()}
   catch(err){setSt(k,'Not saved');toast(err?.name==='QuotaExceededError'?'Your phone is out of storage':'Could not save')}}
 function queue(k,delay){setSt(k,'Saving…');clearTimeout(timers[k]);timers[k]=setTimeout(()=>saveEntry(k),delay)}
 function setSt(k,t){const el=document.querySelector(`.card[data-k="${k}"] .st`);if(el)el.textContent=t}
@@ -251,14 +263,16 @@ function installBanner(){
   return '';
 }
 function vToday(){
-  return installBanner()+years().map(y=>{
+  const q=clueFor(cur.m,cur.d),tgt=years().filter(y=>valid(y,cur.m,cur.d)&&y*1e4+cur.m*100+cur.d<=tnum).pop(),isTd=cur.m===T.m&&cur.d===T.d;
+  const clue=`<section class="clue" aria-live="polite"><div class="lb2">${isTd?'Today’s prompt':'Prompt for this day'}</div><p class="qq">${esc(q)}</p><div class="btns"><button class="btn sm" data-clue-next>Another prompt</button>${tgt?'<button class="btn sm red" data-clue-use>Write about this</button>':''}</div><p class="small">${clueShift[cur.m+'-'+cur.d]?'Keep flipping until a prompt speaks to you.':'Each date opens with the same question every year, so you can compare five years of answers.'}</p></section>`;
+  return installBanner()+clue+years().map(y=>{
     const k=key(y,cur.m,cur.d),ok=valid(y,cur.m,cur.d),fut=y*1e4+cur.m*100+cur.d>tnum,isT=k===TK;
     const pl=n=>n===1?'1 year':`${n} years`;const ago=isT?'Today':fut?(y>T.y?`in ${pl(y-T.y)}`:'Coming up'):(y===T.y?'This year':`${pl(T.y-y)} ago`);
     const wd=ok?WD[new Date(y,cur.m-1,cur.d).getDay()]:'';
     let body;
     if(!ok)body=`<div class="lock">${y} has no February 29.</div>`;
     else if(fut)body=`<div class="lock">This page opens on ${ymd(y,cur.m,cur.d)}.</div>`;
-    else body=`<textarea data-k="${k}" aria-label="Diary for ${ymd(y,cur.m,cur.d)}" placeholder="${isT?'How was your day?':'Write what you remember of this day'}"></textarea><div class="att" data-k="${k}"></div>`;
+    else body=`${entries.get(k)?.prompt?`<p class="q"><b>Q.</b><span>${esc(entries.get(k).prompt)}</span><button data-clue-clear="${k}" aria-label="Remove question">×</button></p>`:''}<textarea data-k="${k}" aria-label="Diary for ${ymd(y,cur.m,cur.d)}" placeholder="${esc(entries.get(k)?.prompt?'':(y===tgt?q:(isT?'How was your day?':'Write what you remember of this day')))}"></textarea><div class="att" data-k="${k}"></div>`;
     return `<article class="card${isT?' today':''}${fut||!ok?' fut':''}" style="--c:${yc(y)}" data-k="${k}" data-ok="${ok&&!fut?1:0}"><div class="yh"><b>${y}</b><span class="wd">${wd}</span><span class="ago">${ago}</span><span class="st"></span></div>${body}</article>`}).join('');
 }
 function attHTML(k){
@@ -344,6 +358,9 @@ document.addEventListener('click',async e=>{
   if(b=t.closest('#view [data-i]'))return openLb(b.dataset.k,+b.dataset.i,b.dataset.from);
   if(t.closest('[data-install]')&&installEvt){installEvt.prompt();const r=await installEvt.userChoice.catch(()=>null);installEvt=null;if(r?.outcome==='accepted')toast('Installed. Look for ‘Five Years’ in your apps');return render(true)}
   if(t.closest('[data-backup]'))return backup();
+  if(t.closest('[data-clue-next]')){const md=cur.m+'-'+cur.d;clueShift[md]=(clueShift[md]||0)+1;return render(true)}
+  if(t.closest('[data-clue-use]')){const tgt=years().filter(y=>valid(y,cur.m,cur.d)&&y*1e4+cur.m*100+cur.d<=tnum).pop();if(!tgt)return;const k=key(tgt,cur.m,cur.d),en=ent(k);en.prompt=clueFor(cur.m,cur.d);en.updatedAt=Date.now();await saveEntry(k);render(true);const ta=document.querySelector(`textarea[data-k="${k}"]`);ta?.scrollIntoView({block:'center'});ta?.focus();return}
+  if(b=t.closest('[data-clue-clear]')){const k=b.dataset.clueClear,en=ent(k);en.prompt='';en.updatedAt=Date.now();await saveEntry(k);return render(true)}
 });
 document.addEventListener('keydown',e=>{if(view!=='today'||e.target.closest('input,textarea,select,dialog'))return;if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
 document.addEventListener('change',e=>{const t=e.target;
@@ -426,8 +443,8 @@ async function backup(){
   try{
     say('Making your backup…');
     const data={app:'five-years',version:1,startYear,entries:{}},items=[];let txt='Five Years · 5-year diary\n\n';
-    for(const [k,e] of [...entries].sort()){if(!isKey(k)||!has(e))continue;data.entries[k]={text:e.text,files:e.files,updatedAt:e.updatedAt};
-      txt+=`[${k}]\n${e.text}\n${e.files.length?'Attachments: '+e.files.map(f=>f.name).join(', ')+'\n':''}\n`;
+    for(const [k,e] of [...entries].sort()){if(!isKey(k)||!has(e))continue;data.entries[k]={text:e.text,files:e.files,updatedAt:e.updatedAt,prompt:e.prompt||''};
+      txt+=`[${k}]\n${e.prompt?'Q. '+e.prompt+'\n':''}${e.text}\n${e.files.length?'Attachments: '+e.files.map(f=>f.name).join(', ')+'\n':''}\n`;
       for(const f of e.files){const r=await idb.get('files',f.id);if(r)items.push({name:`media/${k}_${f.id}.${ext(f.name).toLowerCase()}`,blob:r.blob})}}
     items.unshift({name:'diary.json',blob:new Blob([JSON.stringify(data)])},{name:'diary.txt',blob:new Blob([txt])});
     const zip=await makeZip(items,(i,n)=>say(`Making your backup… ${i}/${n}`));
@@ -447,7 +464,7 @@ async function restore(file){
       for(const f of e.files||[]){if(files.some(x=>x.id===f.id))continue;const b=z[`media/${k}_${f.id}.${ext(f.name).toLowerCase()}`];if(!b)continue;
         await idb.put('files',f.id,{blob:new Blob([b],{type:f.type}),name:f.name,type:f.type,size:f.size,date:k});files.push(f)}
       const text=!cur||!cur.text.trim()?e.text:(e.updatedAt>(cur.updatedAt||0)?e.text:cur.text);
-      entries.set(k,{text:String(text||''),files,updatedAt:Math.max(e.updatedAt||0,cur?.updatedAt||0)});await saveEntry(k);n++}
+      const newer=(e.updatedAt||0)>(cur?.updatedAt||0);entries.set(k,{text:String(text||''),files,updatedAt:Math.max(e.updatedAt||0,cur?.updatedAt||0),prompt:String((newer?e.prompt||cur?.prompt:cur?.prompt||e.prompt)||'')});await saveEntry(k);n++}
     render(true);say(`Restored ${n} day${n===1?'':'s'} of entries.`);toast(`Restored ${n} day${n===1?'':'s'}`);
   }catch(err){say('This isn’t a Five Years backup, or it can’t be read.')}
 }
@@ -459,7 +476,7 @@ addEventListener('online',()=>render(true));addEventListener('offline',()=>rende
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){const old=TK;setToday();if(old!==TK&&view==='today'&&!document.activeElement?.matches('textarea')){cur={m:T.m,d:T.d};render()}}});
 (async()=>{
   try{const m=await idb.get('meta','app');if(m)meta={...meta,...m};startYear=meta.startYear||T.y;
-    for(const [k,v] of await idb.all('entries'))entries.set(k,{text:String(v.text||''),files:v.files||[],updatedAt:v.updatedAt||0})}
+    for(const [k,v] of await idb.all('entries'))entries.set(k,{text:String(v.text||''),files:v.files||[],updatedAt:v.updatedAt||0,prompt:String(v.prompt||'')})}
   catch(err){toast('Storage is unavailable in this browser. Check that you are not in private mode.')}
   ready=true;route();
 })();
