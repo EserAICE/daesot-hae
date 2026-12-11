@@ -1,5 +1,5 @@
 // Five Years — offline service worker. Bump VERSION whenever the app changes.
-const VERSION = 'five-years-v4';
+const VERSION = 'five-years-v5';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './gowun-batang-700.woff2',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
