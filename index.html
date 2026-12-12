@@ -8,6 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="다섯 해">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Pen+Script&family=Gaegu:wght@400;700&family=Black+Han+Sans&display=swap" media="print" onload="this.media='all'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -19,7 +20,7 @@
    LAYOUT: full-screen app with top bar, scrolling view and bottom tabs; on wide screens the app sits beside its brand panel */
 @font-face{font-family:"GB";src:url(gowun-batang-700.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{color-scheme:light dark;--cloth:#26335e;--paper:light-dark(#fff,#191e2d);--sheet:light-dark(#f5f6fa,#11141f);--ink:light-dark(#1d2433,#e9ebf3);--mute:light-dark(#6b7186,#99a0b6);--rule:light-dark(#e4e7f0,#2a3043);--line:light-dark(#eceff6,#232838);--chip:light-dark(#eef0f6,#232939);--acc:#ff6b4a;--acc-ink:light-dark(#c2401f,#ff8d72);
- --y0:#ff6b4a;--y1:#f2b134;--y2:#2f8fce;--y3:#8e5bd6;--y4:#e05a8a;--serif:"GB","Gowun Batang","Noto Serif KR",serif}
+ --y0:#ff6b4a;--y1:#f2b134;--y2:#2f8fce;--y3:#8e5bd6;--y4:#e05a8a;--glass:light-dark(rgba(255,255,255,.88),rgba(25,30,45,.86));--serif:"GB","Gowun Batang","Noto Serif KR",serif}
 @media(prefers-color-scheme:dark){:root{--cloth:#151c3a}}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -91,7 +92,27 @@ textarea::placeholder{color:var(--mute);opacity:.75}
 .btn.sm{height:40px;font-size:14px;padding:0 14px}
 .q{display:flex;gap:8px;align-items:flex-start;margin:8px 0 0;font-size:14px;line-height:1.5;color:var(--mute)}
 .q b{color:var(--ink)}.q span{flex:1}
-.q button{border:0;background:none;color:var(--mute);width:36px;height:36px;margin:-8px -10px -8px 0;font-size:18px}
+.q .qx{border:0;background:none;color:var(--mute);width:36px;height:36px;margin:-8px -10px -8px 0;font-size:18px;flex:none}
+.qt{border:0;background:none;padding:0;text-align:left;color:var(--ink);font-size:calc(var(--qs,15px)*var(--fm,1));line-height:1.45;flex:1;cursor:pointer}
+.s-s{--qs:14px}.s-m{--qs:17px}.s-l{--qs:22px}
+.f-sans{font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;--fm:1}.f-serif{font-family:"Gowun Batang","GB",serif;--fm:1.02}.f-hand{font-family:"Nanum Pen Script",cursive;--fm:1.4}.f-cute{font-family:"Gaegu",cursive;--fm:1.15}.f-bold{font-family:"Black Han Sans",sans-serif;--fm:1.02}
+.qt.b-none{background:none}.qt:not(.b-none){padding:3px 10px;border-radius:10px;-webkit-box-decoration-break:clone;box-decoration-break:clone;flex:0 1 auto}
+.b-yellow{background:#fff1b8;color:#4a3b00}.b-pink{background:#ffe0e6;color:#5a1a2a}.b-sky{background:#dcefff;color:#123a5a}.b-lilac{background:#ece3fb;color:#33205a}.b-mint{background:#dcf3e6;color:#13432c}.b-ink{background:#26335e;color:#fff}
+.card.bgd{background-color:var(--paper);background-size:cover;background-position:center;padding-bottom:70px}
+.card.bgd .yh{background:var(--glass);border-radius:12px;padding:6px 10px;margin:0 -6px}
+.card.bgd .sheet{background:var(--glass);border-radius:14px;padding:6px 12px 12px;margin:8px -6px 0}
+.cf{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.card.bgd .cf{position:absolute;right:12px;bottom:12px;margin:0}
+.sheetd{width:min(96vw,520px);max-height:88vh;overflow:auto}.sh{padding:18px}.sh h3{font:700 20px/1.2 var(--serif);margin:0 0 10px}
+.sl{font-size:13px;color:var(--mute);margin:16px 0 6px;font-weight:600}
+.chips2{display:flex;flex-wrap:wrap;gap:6px}.chip{min-height:42px;border-radius:21px;border:1px solid var(--rule);background:var(--sheet);padding:0 14px;font-size:15px;max-width:100%;text-align:left}
+.chip.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);color:var(--ink)}
+.sw{width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);font-size:15px;font-weight:700}.sw.b-none{background:var(--paper);color:var(--mute)}.sw.on{outline:3px solid var(--acc);outline-offset:2px}
+textarea.qin{width:100%;min-height:64px;border:1px solid var(--rule);border-radius:12px;padding:10px 12px;background:var(--sheet);background-image:none;line-height:1.5;overflow:auto;resize:vertical;margin:0}
+.pv{background:var(--sheet);border-radius:12px;padding:12px}.pv .q{margin:0;align-items:center}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{aspect-ratio:4/3;border:0;border-radius:12px;background-size:cover;background-position:center;position:relative;overflow:hidden;padding:0;box-shadow:inset 0 0 0 1px var(--rule);background-color:var(--chip)}
+.tile span{position:absolute;left:0;right:0;bottom:0;padding:3px 7px;font-size:12px;line-height:1.35;background:rgba(255,255,255,.88);color:#1d2433;text-align:left}
+.tile small{display:block;color:#c2401f;font-size:11px}.tile.on{outline:3px solid var(--acc);outline-offset:-3px}.tile img{width:100%;height:100%;object-fit:cover;display:block}
 .card.fut{background:transparent;box-shadow:inset 0 0 0 1px var(--rule)}
 .att{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .th{width:68px;height:68px;border-radius:12px;overflow:hidden;border:0;background:var(--chip);padding:0;position:relative;flex:none}
@@ -192,6 +213,7 @@ dialog::backdrop{background:rgba(8,12,28,.82)}
     </nav>
   </div>
 </div>
+<dialog id="sheet" class="sheetd"><div id="shc"></div></dialog>
 <dialog id="lb"><div class="lb" id="lbc"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 <script>
@@ -240,7 +262,7 @@ const idb=(()=>{let dp;
     all:async s=>{const d=await open();return new Promise((res,rej)=>{const out=[];const c=d.transaction(s).objectStore(s).openCursor();c.onsuccess=()=>{const cu=c.result;if(cu){out.push([cu.key,cu.value]);cu.continue()}else res(out)};c.onerror=()=>rej(c.error)})}};
 })();
 async function saveEntry(k){const e=entries.get(k);
-  try{if(!has(e)&&!e.prompt){await idb.del('entries',k);entries.delete(k)}else await idb.put('entries',k,{text:e.text,files:e.files,updatedAt:e.updatedAt,prompt:e.prompt||''});setSt(k,'저장됨');paintStrip()}
+  try{if(!has(e)&&!e.prompt){await idb.del('entries',k);entries.delete(k)}else await idb.put('entries',k,{text:e.text,files:e.files,updatedAt:e.updatedAt,prompt:e.prompt||'',ps:e.ps||null,bg:e.bg||''});setSt(k,'저장됨');paintStrip()}
   catch(err){setSt(k,'저장 실패');toast(err?.name==='QuotaExceededError'?'휴대폰 저장 공간이 부족해요':'저장하지 못했어요')}}
 function queue(k,delay){setSt(k,'저장 중…');clearTimeout(timers[k]);timers[k]=setTimeout(()=>saveEntry(k),delay)}
 function setSt(k,t){const el=document.querySelector(`.card[data-k="${k}"] .st`);if(el)el.textContent=t}
@@ -272,7 +294,7 @@ function installBanner(){
 }
 function vToday(){
   const C=clueFor(cur.m,cur.d),q=C.q,tgt=years().filter(y=>valid(y,cur.m,cur.d)&&y*1e4+cur.m*100+cur.d<=tnum).pop(),isTd=cur.m===T.m&&cur.d===T.d;
-  const clue=`<section class="clue" aria-live="polite"><div class="lb2">${isTd?'오늘의 실마리':'이 날의 실마리'}${C.tag?' · '+esc(C.tag):''}</div><p class="qq">${esc(q)}</p><div class="btns"><button class="btn sm" data-clue-next>다른 실마리</button>${tgt?'<button class="btn sm red" data-clue-use>이 질문으로 쓰기</button>':''}</div>${tgt?(W=>`<div class="wdq"><span><b>${WD[W.wd]}의 질문</b>${esc(W.q)}</span><button class="btn sm" data-clue-wd>이걸로 쓰기</button></div>`)(wdClue(tgt,cur.m,cur.d)):''}<p class="small">${clueShift[cur.m+'-'+cur.d]?'마음에 드는 실마리가 나올 때까지 넘겨 보세요.':'같은 날짜에는 해마다 같은 질문이 먼저 나와요. 다섯 해의 답을 나란히 비교해 보세요.'}</p></section>`;
+  const clue=`<section class="clue" aria-live="polite"><div class="lb2">${isTd?'오늘의 실마리':'이 날의 실마리'}${C.tag?' · '+esc(C.tag):''}</div><p class="qq">${esc(q)}</p><div class="btns"><button class="btn sm" data-clue-next>다른 실마리</button><button class="btn sm" data-clue-own>직접 정하기</button>${tgt?'<button class="btn sm red" data-clue-use>이 질문으로 쓰기</button>':''}</div>${tgt?(W=>`<div class="wdq"><span><b>${WD[W.wd]}의 질문</b>${esc(W.q)}</span><button class="btn sm" data-clue-wd>이걸로 쓰기</button></div>`)(wdClue(tgt,cur.m,cur.d)):''}<p class="small">${clueShift[cur.m+'-'+cur.d]?'마음에 드는 실마리가 나올 때까지 넘겨 보세요.':'같은 날짜에는 해마다 같은 질문이 먼저 나와요. 다섯 해의 답을 나란히 비교해 보세요.'}</p></section>`;
   return installBanner()+clue+years().map(y=>{
     const k=key(y,cur.m,cur.d),ok=valid(y,cur.m,cur.d),fut=y*1e4+cur.m*100+cur.d>tnum,isT=k===TK;
     const ago=isT?'오늘':fut?(y>T.y?`${y-T.y}년 뒤`:'다가올 날'):(y===T.y?'올해':`${T.y-y}년 전`);
@@ -280,7 +302,7 @@ function vToday(){
     let body;
     if(!ok)body=`<div class="lock">${y}년에는 2월 29일이 없어요.</div>`;
     else if(fut)body=`<div class="lock">${y}년 ${cur.m}월 ${cur.d}일에 열리는 페이지예요.</div>`;
-    else body=`${entries.get(k)?.prompt?`<p class="q"><b>Q.</b><span>${esc(entries.get(k).prompt)}</span><button data-clue-clear="${k}" aria-label="질문 지우기">×</button></p>`:''}<textarea data-k="${k}" aria-label="${y}년 ${cur.m}월 ${cur.d}일 일기" placeholder="${esc(entries.get(k)?.prompt?'':(y===tgt?q:(isT?'오늘은 어떤 하루였나요?':'이 날의 기억을 적어 보세요')))}"></textarea><div class="att" data-k="${k}"></div>`;
+    else body=`<div class="sheet">${qLine(k)}<textarea data-k="${k}" aria-label="${y}년 ${cur.m}월 ${cur.d}일 일기" placeholder="${esc(entries.get(k)?.prompt?'':(y===tgt?q:(isT?'오늘은 어떤 하루였나요?':'이 날의 기억을 적어 보세요')))}"></textarea><div class="att" data-k="${k}"></div></div>${cardFoot(k)}`;
     return `<article class="card${isT?' today':''}${fut||!ok?' fut':''}" style="--c:${yc(y)}" data-k="${k}" data-ok="${ok&&!fut?1:0}"><div class="yh"><b>${y}</b><span class="wd">${wd}</span><span class="ago">${ago}</span><span class="st"></span></div>${body}</article>`}).join('');
 }
 function attHTML(k){
@@ -341,7 +363,7 @@ function render(keep){
   $('#bar').innerHTML=barHTML();
   v.innerHTML=view==='today'?vToday():view==='calendar'?vCal():view==='album'?vAlbum():vRec();
   document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===view));
-  if(view==='today'){paintStrip();for(const ta of v.querySelectorAll('textarea')){ta.value=entries.get(ta.dataset.k)?.text||'';grow(ta)}for(const a of v.querySelectorAll('.att'))a.innerHTML=attHTML(a.dataset.k)}
+  if(view==='today'){paintStrip();for(const ta of v.querySelectorAll('textarea')){ta.value=entries.get(ta.dataset.k)?.text||'';grow(ta)}for(const a of v.querySelectorAll('.att'))a.innerHTML=attHTML(a.dataset.k);paintBgs(v)}
   if(view==='records')showUsage();
   hydrate(v);v.scrollTop=keep?top:0;
 }
@@ -368,6 +390,10 @@ document.addEventListener('click',async e=>{
   if(t.closest('[data-backup]'))return backup();
   if(t.closest('[data-clue-next]')){const md=cur.m+'-'+cur.d;clueShift[md]=(clueShift[md]||0)+1;return render(true)}
   if(t.closest('[data-clue-use],[data-clue-wd]')){const tgt=years().filter(y=>valid(y,cur.m,cur.d)&&y*1e4+cur.m*100+cur.d<=tnum).pop();if(!tgt)return;const k=key(tgt,cur.m,cur.d),en=ent(k);en.prompt=t.closest('[data-clue-wd]')?wdClue(tgt,cur.m,cur.d).q:clueFor(cur.m,cur.d).q;en.updatedAt=Date.now();await saveEntry(k);render(true);const ta=document.querySelector(`textarea[data-k="${k}"]`);ta?.scrollIntoView({block:'center'});ta?.focus();return}
+  if(t.closest('[data-clue-own]')){const tgt=years().filter(y=>valid(y,cur.m,cur.d)&&y*1e4+cur.m*100+cur.d<=tnum).pop();if(tgt){const k=key(tgt,cur.m,cur.d);openQ(k,'',entries.get(k)?.ps,true)}return}
+  if(b=t.closest('[data-qedit]')){const k=b.dataset.qedit;return openQ(k,entries.get(k)?.prompt,entries.get(k)?.ps,false)}
+  if(b=t.closest('[data-bg-auto]')){const k=b.dataset.bgAuto,r=recommend(k)[0];if(r)return setBg(k,r.t.id);return}
+  if(b=t.closest('[data-bg-pick]'))return openBg(b.dataset.bgPick);
   if(b=t.closest('[data-clue-clear]')){const k=b.dataset.clueClear,en=ent(k);en.prompt='';en.updatedAt=Date.now();await saveEntry(k);return render(true)}
 });
 document.addEventListener('keydown',e=>{if(view!=='today'||e.target.closest('input,textarea,select,dialog'))return;if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
@@ -379,7 +405,7 @@ document.addEventListener('change',e=>{const t=e.target;
 });
 document.addEventListener('input',e=>{const t=e.target;
   if(t.id==='q')return search();
-  if(t.matches('textarea[data-k]')){const k=t.dataset.k,en=ent(k);en.text=t.value;en.updatedAt=Date.now();grow(t);queue(k,500)}
+  if(t.matches('textarea[data-k]')){const k=t.dataset.k,en=ent(k);en.text=t.value;en.updatedAt=Date.now();grow(t);queue(k,500);updFoot(k)}
 });
 const V=$('#view');
 V.addEventListener('dragover',e=>{const c=e.target.closest('.card[data-ok="1"]');if(c){e.preventDefault();c.classList.add('drag')}});
@@ -414,7 +440,7 @@ lbc.addEventListener('click',async e=>{const t=e.target;
   if(t.closest('[data-goday]')){const [m,d]=t.closest('[data-goday]').dataset.goday.split('-').map(Number);lb.close();return go(m,d)}
   if(t.closest('[data-del]')){t.closest('.bar2').innerHTML=`<span class="nm">이 첨부를 지울까요? 되돌릴 수 없어요.</span><button class="btn red" data-yes>삭제</button><button class="btn" data-x>취소</button>`;return}
   if(t.closest('[data-yes]')){const k=lbc.dataset.k,i=+lbc.dataset.i,en=ent(k),f=en.files[i];
-    en.files=en.files.filter((_,j)=>j!==i);en.updatedAt=Date.now();lb.close();
+    en.files=en.files.filter((_,j)=>j!==i);if(en.bg==='photo:'+f.id)en.bg='';en.updatedAt=Date.now();lb.close();
     try{await idb.del('files',f.id)}catch(_){}if(urls.has(f.id)){URL.revokeObjectURL(urls.get(f.id));urls.delete(f.id)}
     await saveEntry(k);render(true)}
 });
@@ -451,7 +477,7 @@ async function backup(){
   try{
     say('백업 파일을 만드는 중…');
     const data={app:'daseot-hae',version:1,startYear,entries:{}},items=[];let txt='다섯 해 · 5년 일기\n\n';
-    for(const [k,e] of [...entries].sort()){if(!isKey(k)||!has(e))continue;data.entries[k]={text:e.text,files:e.files,updatedAt:e.updatedAt,prompt:e.prompt||''};
+    for(const [k,e] of [...entries].sort()){if(!isKey(k)||!has(e))continue;data.entries[k]={text:e.text,files:e.files,updatedAt:e.updatedAt,prompt:e.prompt||'',ps:e.ps||null,bg:e.bg||''};
       txt+=`[${k}]\n${e.prompt?'Q. '+e.prompt+'\n':''}${e.text}\n${e.files.length?'첨부: '+e.files.map(f=>f.name).join(', ')+'\n':''}\n`;
       for(const f of e.files){const r=await idb.get('files',f.id);if(r)items.push({name:`media/${k}_${f.id}.${ext(f.name).toLowerCase()}`,blob:r.blob})}}
     items.unshift({name:'diary.json',blob:new Blob([JSON.stringify(data)])},{name:'일기.txt',blob:new Blob([txt])});
@@ -472,10 +498,154 @@ async function restore(file){
       for(const f of e.files||[]){if(files.some(x=>x.id===f.id))continue;const b=z[`media/${k}_${f.id}.${ext(f.name).toLowerCase()}`];if(!b)continue;
         await idb.put('files',f.id,{blob:new Blob([b],{type:f.type}),name:f.name,type:f.type,size:f.size,date:k});files.push(f)}
       const text=!cur||!cur.text.trim()?e.text:(e.updatedAt>(cur.updatedAt||0)?e.text:cur.text);
-      const newer=(e.updatedAt||0)>(cur?.updatedAt||0);entries.set(k,{text:String(text||''),files,updatedAt:Math.max(e.updatedAt||0,cur?.updatedAt||0),prompt:String((newer?e.prompt||cur?.prompt:cur?.prompt||e.prompt)||'')});await saveEntry(k);n++}
+      const newer=(e.updatedAt||0)>(cur?.updatedAt||0);entries.set(k,{text:String(text||''),files,updatedAt:Math.max(e.updatedAt||0,cur?.updatedAt||0),prompt:String((newer?e.prompt||cur?.prompt:cur?.prompt||e.prompt)||''),ps:(newer?e.ps||cur?.ps:cur?.ps||e.ps)||null,bg:String((newer?e.bg||cur?.bg:cur?.bg||e.bg)||'')});await saveEntry(k);n++}
     render(true);say(`${n}일의 기록을 복원했어요.`);toast(`${n}일의 기록을 복원했어요`);
   }catch(err){say('다섯 해 백업 파일이 아니거나 읽을 수 없어요.')}
 }
+
+const TX={"fonts": [{"id": "sans", "n": "기본"}, {"id": "serif", "n": "바탕"}, {"id": "hand", "n": "손글씨"}, {"id": "cute", "n": "귀여운"}, {"id": "bold", "n": "굵게"}], "editQ": "눌러서 실마리 꾸미기", "clearQ": "질문 지우기", "ownTitle": "실마리 직접 정하기", "editTitle": "실마리 꾸미기", "ownPh": "오늘 나에게 묻고 싶은 질문을 적어 보세요", "mine": "내가 만든 실마리", "font": "글꼴", "size": "크기", "sizes": ["작게", "보통", "크게"], "bgc": "글자 배경", "bgs": ["없음", "노랑", "분홍", "하늘", "라벤더", "민트", "남색"], "sw": "가", "preview": "미리보기", "save": "저장", "cancel": "취소", "empty": "질문을 적어 주세요", "bgTitle": "일기 배경 고르기", "bgHow": "일기 글과 실마리 속 낱말, 계절, 요일, 기념일을 보고 어울리는 그림을 골라 드려요.", "rec": "이 일기에 어울리는 배경", "all": "모든 그림", "myPhotos": "내 사진으로", "noBg": "배경 없애기", "close": "닫기", "bgRec": "추천 배경", "bgPick": "배경 고르기", "bgChange": "배경 바꾸기", "th": {"blossom": "봄꽃", "garden": "새싹 정원", "sea": "여름 바다", "sunny": "맑은 날", "rain": "비 오는 날", "autumn": "가을 낙엽", "snow": "겨울 눈", "night": "별밤", "coffee": "커피 한 잔", "love": "사랑과 가족", "party": "축하", "sunrise": "해돋이", "notebook": "공책", "picnic": "피크닉", "travel": "여행", "calm": "고요함"}};
+/* ---------- 실마리 꾸미기 · 일기 배경 (decorate prompts · diary backgrounds) ---------- */
+const QF=TX.fonts,QS=['s','m','l'],QB=['none','yellow','pink','sky','lilac','mint','ink'];
+const okPS=p=>({f:QF.some(x=>x.id===p?.f)?p.f:'sans',s:QS.includes(p?.s)?p.s:'m',b:QB.includes(p?.b)?p.b:'none'});
+const psCls=p=>{const o=okPS(p);return `qt f-${o.f} s-${o.s} b-${o.b}`};
+function qLine(k){const e=entries.get(k);if(!e?.prompt)return '';
+  return `<div class="q"><b>Q.</b><button class="${psCls(e.ps)}" data-qedit="${k}" title="${TX.editQ}">${esc(e.prompt)}</button><button class="qx" data-clue-clear="${k}" aria-label="${TX.clearQ}">×</button></div>`}
+
+/* 배경 그림: 앱 안에서 그리는 SVG라 인터넷 없이도 보입니다 */
+const TH=[
+ {id:'blossom',se:'spring',kw:['벚꽃','꽃','개나리','진달래','blossom','flower','cherry']},
+ {id:'garden',se:'spring',kw:['새싹','정원','화분','식물','나무','숲','공원','텃밭','sprout','garden','plant','tree','forest','\\bpark']},
+ {id:'sea',se:'summer',kw:['바다','해변','수영','파도','물놀이','휴가','계곡','beach','\\bsea\\b','swim','wave','vacation']},
+ {id:'sunny',wd:{0:1,6:1},kw:['맑','햇살','햇빛','화창','산책','나들이','sunny','sunshine','\\bwalk']},
+ {id:'rain',kw:['비가','비 오','비오','빗','우산','장마','소나기','\\brain','umbrella','storm']},
+ {id:'autumn',se:'autumn',kw:['단풍','낙엽','가을','추석','autumn','\\bfall\\b','leaves','maple']},
+ {id:'snow',se:'winter',sp:{'12-24':2,'12-25':2},kw:['눈이','눈 오','눈오','첫눈','함박눈','눈사람','겨울','추워','추운','크리스마스','\\bsnow','winter','\\bcold\\b','christmas']},
+ {id:'night',wd:{5:.5},kw:['밤하늘','별빛','별이','달빛','보름달','야경','잠들','꿈','night','\\bstars?\\b','\\bmoon','sleep','dream']},
+ {id:'coffee',kw:['커피','카페','라떼','녹차','홍차','차 한','디저트','coffee','cafe','café','\\btea\\b','latte']},
+ {id:'love',sp:{'5-5':2,'5-8':2,'2-14':2},kw:['사랑','가족','아이','아들','딸','엄마','아빠','남편','아내','부모','고마','행복','love','family','\\bkids?\\b','child','\\bmom','\\bdad','thank','happy']},
+ {id:'party',sp:{'12-25':1,'12-31':2,'1-1':1},kw:['생일','축하','파티','선물','기념일','케이크','결혼','birthday','party','celebrat','gift','anniversary','cake']},
+ {id:'sunrise',wd:{1:1},sp:{'1-1':3},kw:['새해','시작','다짐','목표','아침','출근','new year','\\bstart','goal','morning']},
+ {id:'notebook',kw:['회사','업무','공부','회의','시험','숙제','책','독서','배웠','배움','\\bwork','office','study','meeting','exam','\\bbook','\\bread','learn']},
+ {id:'picnic',wd:{0:.5,6:.5},kw:['점심','저녁','밥','음식','맛있','요리','식당','먹었','김밥','도시락','lunch','dinner','food','meal','\\bcook','restaurant','delicious','\\bate\\b']},
+ {id:'travel',kw:['여행','등산','산에','기차','비행기','드라이브','바람 쐬','travel','\\btrip\\b','mountain','\\bhike','train','flight','\\bdrive']},
+ {id:'calm',kw:['쉬었','휴식','평화','조용','명상','힐링','여유','\\brest\\b','calm','peace','quiet','relax']}];
+const thName=id=>TX.th[id]||id;
+/* 추천: 일기 글·실마리 속 낱말(가장 큼) + 계절 + 그 해의 요일 + 기념일로 점수를 매깁니다 */
+function recommend(k){
+  const [y,m,d]=k.split('-').map(Number),e=entries.get(k)||{},txt=((e.text||'')+' '+(e.prompt||'')).toLowerCase();
+  const se=seasonOf(m),wd=new Date(y,m-1,d).getDay(),md=m+'-'+d;
+  return TH.map(t=>{let sc=0,why='';
+    for(const w of t.kw){const mm=txt.match(new RegExp(w,'i'));if(mm){sc+=3;if(!why)why=`‘${mm[0].trim()}’`}}
+    if(t.se===se){sc+=2;if(!why)why=SN[se]}
+    const wb=t.wd?.[wd];if(wb){sc+=wb;if(!why)why=WD[wd]}
+    const sb=t.sp?.[md];if(sb){sc+=sb;if(!why)why=SPECIAL[md]?.[0]||''}
+    return {t,sc,why}}).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc);
+}
+const thCache={};
+const thURI=id=>thCache[id]||(thCache[id]='data:image/svg+xml,'+encodeURIComponent(thSVG(id)));
+function thSVG(id){
+  let s=7;for(const ch of id)s=(s*31+ch.charCodeAt(0))%2147483647;
+  const r=()=>(s=(s*16807)%2147483647)/2147483647,R=(a,b)=>+(a+(b-a)*r()).toFixed(1),pick=a=>a[Math.floor(r()*a.length)];
+  const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+  const g=(...c)=>`<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">${c.map((x,i)=>`<stop offset="${(i/(c.length-1)).toFixed(2)}" stop-color="${x}"/>`).join('')}</linearGradient></defs><rect width="400" height="300" fill="url(#g)"/>`;
+  const cloud=(x,y,k,c)=>`<g fill="${c}" transform="translate(${x} ${y}) scale(${k})"><circle r="18"/><circle cx="20" cy="-8" r="22"/><circle cx="42" r="17"/><rect x="-2" width="46" height="16" rx="8"/></g>`;
+  const wave=(y,a,c,ph)=>{let d=`M0 ${y}`;for(let x=0;x<=400;x+=10)d+=` L${x} ${(y+Math.sin(x/400*Math.PI*4+ph)*a).toFixed(1)}`;return `<path d="${d} L400 300 L0 300Z" fill="${c}"/>`};
+  const rot=(x,y,a)=>`transform="rotate(${a|0} ${x} ${y})"`;
+  const RIB=['#ff6b4a','#f2b134','#2f8fce','#8e5bd6','#e05a8a'];
+  let b='';
+  switch(id){
+  case 'blossom':b=g('#ffe3ec','#fff8fb')+`<path d="M-10 46 C60 70 120 30 190 72 S300 64 420 18" stroke="#8a5a4a" stroke-width="6" fill="none" stroke-linecap="round"/>`
+    +rep(9,i=>{const x=20+i*45+R(-8,8),y=(48+Math.sin(i*.9)*16+R(-4,8)).toFixed(1);return `<g transform="translate(${x} ${y})">${rep(5,j=>`<circle cx="${(Math.cos(j*1.2566)*6).toFixed(1)}" cy="${(Math.sin(j*1.2566)*6).toFixed(1)}" r="5.5" fill="#f9b7cb"/>`)}<circle r="2.6" fill="#f2b134"/></g>`})
+    +rep(46,()=>{const x=R(0,400),y=R(90,300);return `<ellipse cx="${x}" cy="${y}" rx="5" ry="3" fill="${pick(['#f7a8c0','#fbc6d6','#f48fb1'])}" opacity="${R(.5,.95)}" ${rot(x,y,R(0,180))}/>`});break;
+  case 'garden':b=g('#eef8e4','#fffef6')+rep(10,()=>{const x=R(10,390),h=R(40,90),c=pick(RIB);return `<path d="M${x} 300 Q${x+R(-8,8)} ${300-h/2} ${x} ${300-h}" stroke="#5a9e55" stroke-width="3" fill="none"/>${rep(5,j=>`<circle cx="${(x+Math.cos(j*1.2566)*7).toFixed(1)}" cy="${(300-h+Math.sin(j*1.2566)*7).toFixed(1)}" r="6" fill="${c}" opacity=".85"/>`)}<circle cx="${x}" cy="${300-h}" r="4" fill="#fff6c8"/>`})
+    +rep(90,()=>{const x=R(0,400);return `<path d="M${x} 302 Q${x+R(-6,6)} ${R(275,285)} ${x+R(-10,10)} ${R(240,270)}" stroke="${pick(['#6fb36a','#4e9a52','#8cc47a'])}" stroke-width="3" fill="none" stroke-linecap="round"/>`});break;
+  case 'sea':b=g('#bfe6ff','#f2fbff')+`<circle cx="330" cy="70" r="34" fill="#ffd45c"/>`+cloud(60,60,1,'#fff')+wave(200,8,'#9fd6f4',0)+wave(220,7,'#5fb2e3',1.3)+wave(245,6,'#2f8fce',2.4)
+    +`<g transform="translate(110 196)"><path d="M-26 0 L26 0 L18 12 L-18 12Z" fill="#ff6b4a"/><path d="M0 -44 L0 -2 L-24 -2Z" fill="#fff"/><path d="M3 -40 L3 -2 L22 -2Z" fill="#ffe6a8"/></g>`;break;
+  case 'sunny':b=g('#fff1bd','#fffdf6')+`<circle cx="70" cy="62" r="38" fill="#ffcc33"/>`+rep(12,i=>{const a=i*Math.PI/6;return `<line x1="${(70+Math.cos(a)*50).toFixed(1)}" y1="${(62+Math.sin(a)*50).toFixed(1)}" x2="${(70+Math.cos(a)*68).toFixed(1)}" y2="${(62+Math.sin(a)*68).toFixed(1)}" stroke="#ffcc33" stroke-width="5" stroke-linecap="round"/>`})
+    +cloud(230,70,1.1,'#fff')+cloud(310,140,.8,'#fff')+`<path d="M0 260 Q120 220 240 250 T400 240 L400 300 L0 300Z" fill="#ffe08a" opacity=".7"/>`;break;
+  case 'rain':b=g('#d6dfeb','#f4f7fb')+cloud(30,50,1.4,'#b7c4d4')+cloud(220,40,1.6,'#c4cfdc')+cloud(130,80,1,'#a9b8ca')
+    +rep(90,()=>{const x=R(0,420),y=R(90,280);return `<line x1="${x}" y1="${y}" x2="${(x-6).toFixed(1)}" y2="${(y+18).toFixed(1)}" stroke="#8fa6bf" stroke-width="2" stroke-linecap="round" opacity=".7"/>`})
+    +rep(5,()=>`<ellipse cx="${R(30,370)}" cy="${R(270,292)}" rx="${R(16,30)}" ry="4" fill="none" stroke="#8fa6bf" stroke-width="1.5"/>`);break;
+  case 'autumn':b=g('#fde4cc','#fff8f0')+rep(42,()=>{const x=R(0,400),y=R(0,300),k=R(1.1,2.2);return `<g transform="translate(${x} ${y}) rotate(${R(0,360)|0}) scale(${k})"><path d="M0 -10 C7 -6 7 6 0 10 C-7 6 -7 -6 0 -10Z" fill="${pick(['#e07a2f','#c2401f','#f2b134','#a8502a','#d9962b'])}"/><line y1="-9" y2="12" stroke="#7a3b1c" stroke-width=".8" opacity=".5"/></g>`});break;
+  case 'snow':b=g('#d4e0f2','#f7faff')+rep(4,i=>{const x=60+i*95+R(-10,10);return `<g transform="translate(${x} 236)">${rep(3,j=>`<path d="M0 ${-60+j*16} L${16+j*5} ${-34+j*16} L${-16-j*5} ${-34+j*16}Z" fill="#6f86a6"/>`)}</g>`})
+    +`<path d="M0 250 Q100 225 200 248 T400 240 L400 300 L0 300Z" fill="#fff"/>`
+    +rep(60,()=>`<circle cx="${R(0,400)}" cy="${R(0,280)}" r="${R(1.2,3.8)}" fill="#fff" opacity="${R(.6,1)}"/>`)
+    +rep(7,()=>{const x=R(20,380),y=R(20,200);return `<g stroke="#fff" stroke-width="2" stroke-linecap="round" transform="translate(${x} ${y})">${rep(3,j=>`<line x1="-9" x2="9" transform="rotate(${j*60})"/>`)}</g>`});break;
+  case 'night':b=g('#1b2244','#3b4a80')+rep(70,()=>`<circle cx="${R(0,400)}" cy="${R(0,240)}" r="${R(.6,1.9)}" fill="#fff" opacity="${R(.4,1)}"/>`)
+    +`<circle cx="318" cy="72" r="32" fill="#fff3c4"/><circle cx="333" cy="62" r="30" fill="#212a52"/><path d="M0 270 Q90 240 190 262 T400 250 L400 300 L0 300Z" fill="#141a35"/>`;break;
+  case 'coffee':b=g('#f3e4d6','#fffaf4')+rep(6,i=>{const x=40+(i%3)*130+(i>2?60:0),y=i>2?210:90;return `<g transform="translate(${x} ${y})"><path d="M-8 -34 q-6 -8 0 -16 M6 -34 q-6 -8 0 -16" stroke="#c9a88d" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="-20" y="-26" width="40" height="34" rx="8" fill="#a8714f"/><path d="M20 -18 a10 10 0 0 1 0 18" stroke="#a8714f" stroke-width="5" fill="none"/><ellipse cy="12" rx="32" ry="6" fill="#8a5a3c"/></g>`})
+    +rep(26,()=>{const x=R(0,400),y=R(0,300);return `<g ${rot(x,y,R(0,180))}><ellipse cx="${x}" cy="${y}" rx="6" ry="4" fill="#7a4a32" opacity=".55"/><line x1="${x-5}" y1="${y}" x2="${x+5}" y2="${y}" stroke="#4a2a1a" stroke-width="1" opacity=".5"/></g>`});break;
+  case 'love':b=g('#ffecef','#fffafa')+rep(32,()=>`<path d="M0 6 C-12 -4 -6 -14 0 -6 C6 -14 12 -4 0 6Z" fill="${pick(['#ff8fa3','#ff6b4a','#e05a8a','#ffb3c1'])}" opacity="${R(.55,.95)}" transform="translate(${R(0,400)} ${R(0,300)}) rotate(${R(-25,25)|0}) scale(${R(1.3,3.4)})"/>`);break;
+  case 'party':b=`<rect width="400" height="300" fill="#fff8e8"/>`+rep(84,()=>{const x=R(0,400),y=R(0,300);return `<rect x="${x}" y="${y}" width="${R(4,8)}" height="${R(9,15)}" rx="1.5" fill="${pick(RIB)}" ${rot(x,y,R(0,180))}/>`})
+    +rep(4,i=>{const x=70+i*86+R(-8,8),y=R(70,120),c=RIB[i%5];return `<path d="M${x} ${y+28} q-6 40 4 80" stroke="#b8a48a" stroke-width="1.5" fill="none"/><ellipse cx="${x}" cy="${y}" rx="22" ry="28" fill="${c}"/><ellipse cx="${(x-7).toFixed(1)}" cy="${(y-9).toFixed(1)}" rx="5" ry="8" fill="#fff" opacity=".35"/>`});break;
+  case 'sunrise':b=g('#ffc79b','#ffe9d6','#fffaf4')+`<circle cx="200" cy="232" r="72" fill="#ff9b5c"/><rect y="232" width="400" height="68" fill="#ffe3cc"/>`+rep(4,i=>`<line x1="${60+i*30}" y1="${246+i*12}" x2="${340-i*30}" y2="${246+i*12}" stroke="#ffb98c" stroke-width="3" stroke-linecap="round"/>`)
+    +rep(5,()=>{const x=R(60,340),y=R(40,130);return `<path d="M${x-8} ${y} q4 -5 8 0 q4 -5 8 0" stroke="#6b5a6e" stroke-width="2" fill="none" stroke-linecap="round"/>`});break;
+  case 'notebook':b=`<rect width="400" height="300" fill="#fbfcfe"/>`+rep(21,i=>`<line x1="${i*20}" y1="0" x2="${i*20}" y2="300" stroke="#dde6f2"/>`)+rep(16,i=>`<line x1="0" y1="${i*20}" x2="400" y2="${i*20}" stroke="#dde6f2"/>`)
+    +`<line x1="48" y1="0" x2="48" y2="300" stroke="#ffb4a6" stroke-width="2"/><path d="M330 220 l8 18 20 2 -15 13 4 20 -17 -10 -17 10 4 -20 -15 -13 20 -2z" fill="none" stroke="#2f8fce" stroke-width="2.5" stroke-linejoin="round"/><path d="M300 60 l10 10 20 -22" stroke="#ff6b4a" stroke-width="4" fill="none" stroke-linecap="round"/>`;break;
+  case 'picnic':b=`<rect width="400" height="300" fill="#fff"/>`+rep(14,i=>`<rect x="${i*30}" width="15" height="300" fill="#ff6b4a" opacity=".16"/><rect y="${i*30}" width="400" height="15" fill="#ff6b4a" opacity=".16"/>`)
+    +rep(5,()=>{const x=R(40,360),y=R(40,260);return `<path d="M${x} ${y-24} q6 -10 16 -14" stroke="#5a8a3a" stroke-width="2.5" fill="none"/><circle cx="${(x-5).toFixed(1)}" cy="${y}" r="9" fill="#d6324a"/><circle cx="${(x+9).toFixed(1)}" cy="${(y+4).toFixed(1)}" r="9" fill="#e0405a"/><path d="M${x-5} ${y-9} L${x} ${y-24} L${x+9} ${y-5}" stroke="#5a8a3a" stroke-width="2" fill="none"/>`});break;
+  case 'travel':b=g('#cfe2ff','#f6fbff')+`<circle cx="320" cy="60" r="22" fill="#ffd45c"/>`+cloud(60,70,.9,'#fff')
+    +`<path d="M-20 230 L90 110 L170 200 L250 100 L420 240 L420 300 L-20 300Z" fill="#b3c4e6"/><path d="M90 110 L72 130 L88 126 L100 134 L108 130Z M250 100 L232 120 L250 116 L262 124 L272 118Z" fill="#fff"/><path d="M-20 260 L70 190 L150 240 L260 170 L420 270 L420 300 L-20 300Z" fill="#8ea6d6"/><path d="M-20 300 L-20 280 Q200 240 420 290 L420 300Z" fill="#6a84bd"/><path d="M180 300 Q200 270 230 262 L240 262 Q215 275 222 300Z" fill="#efe6d6"/>`;break;
+  default:b=`<defs><filter id="f" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="28"/></filter></defs><rect width="400" height="300" fill="#fbfaff"/><g filter="url(#f)">`+rep(7,i=>`<circle cx="${R(0,400)}" cy="${R(0,300)}" r="${R(60,110)}" fill="${RIB[i%5]}" opacity=".22"/>`)+`</g>`;
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">${b}</svg>`;
+}
+function cardFoot(k){
+  const e=entries.get(k);if(!has(e))return '';
+  if(e.bg)return `<div class="cf"><button class="btn sm" data-bg-pick="${k}">${TX.bgChange}</button></div>`;
+  const r=recommend(k)[0];
+  return `<div class="cf">${r?`<button class="btn sm red" data-bg-auto="${k}">${TX.bgRec} · ${esc(thName(r.t.id))}</button>`:''}<button class="btn sm" data-bg-pick="${k}">${TX.bgPick}</button></div>`;
+}
+function paintBgs(root){
+  for(const c of root.querySelectorAll('.card[data-k]')){
+    const e=entries.get(c.dataset.k),bg=e?.bg||'';
+    c.classList.toggle('bgd',!!bg);
+    if(!bg){c.style.backgroundImage='';continue}
+    if(bg.startsWith('photo:'))fileURL(bg.slice(6)).then(u=>{if(u)c.style.backgroundImage=`url("${u}")`});
+    else if(TH.some(t=>t.id===bg))c.style.backgroundImage=`url("${thURI(bg)}")`;
+  }
+}
+function updFoot(k){const c=document.querySelector(`.card[data-k="${k}"]`);if(!c)return;const f=c.querySelector('.cf'),h=cardFoot(k);
+  if(f){if(h)f.outerHTML=h;else f.remove()}else if(h)c.insertAdjacentHTML('beforeend',h)}
+
+/* 공용 아래 시트: 실마리 편집기와 배경 고르기 */
+const sheet=$('#sheet'),shc=$('#shc');let ed=null;
+function openQ(k,text,ps,custom){ed={k,text:text||'',ps:okPS(ps),custom};const o=ed.ps;
+  shc.innerHTML=`<div class="sh"><h3>${custom?TX.ownTitle:TX.editTitle}</h3>
+  <textarea id="qtxt" class="qin" maxlength="140" rows="2" placeholder="${TX.ownPh}">${esc(ed.text)}</textarea>
+  ${custom&&meta.myPrompts?.length?`<p class="sl">${TX.mine}</p><div class="chips2">${meta.myPrompts.map((p,i)=>`<button class="chip" data-myq="${i}">${esc(p)}</button>`).join('')}</div>`:''}
+  <p class="sl">${TX.font}</p><div class="chips2" data-g="f">${QF.map(f=>`<button class="chip f-${f.id}${o.f===f.id?' on':''}" data-qf="${f.id}">${f.n}</button>`).join('')}</div>
+  <p class="sl">${TX.size}</p><div class="chips2" data-g="s">${QS.map((s,i)=>`<button class="chip${o.s===s?' on':''}" data-qs="${s}">${TX.sizes[i]}</button>`).join('')}</div>
+  <p class="sl">${TX.bgc}</p><div class="chips2" data-g="b">${QB.map((b,i)=>`<button class="sw b-${b}${o.b===b?' on':''}" data-qb="${b}" aria-label="${TX.bgs[i]}" title="${TX.bgs[i]}">${b==='none'?'×':TX.sw}</button>`).join('')}</div>
+  <p class="sl">${TX.preview}</p><div class="pv"><div class="q"><b>Q.</b><span class="${psCls(o)}" id="qpv">${esc(ed.text||TX.ownPh)}</span></div></div>
+  <div class="btns"><button class="btn red" data-qsave>${TX.save}</button><button class="btn" data-shx>${TX.cancel}</button></div></div>`;
+  sheet.showModal();if(custom)setTimeout(()=>$('#qtxt')?.focus(),50);
+}
+const tile=(k,id,why)=>`<button class="tile${entries.get(k)?.bg===id?' on':''}" data-setbg="${id}" data-th="${id}"><span>${esc(thName(id))}${why?`<small>${esc(why)}</small>`:''}</span></button>`;
+function openBg(k){const e=ent(k),rec=recommend(k).slice(0,3),pics=e.files.filter(f=>kind(f)==='img');ed=null;
+  shc.innerHTML=`<div class="sh"><h3>${TX.bgTitle}</h3><p class="small" style="margin-top:0">${TX.bgHow}</p>
+  ${rec.length?`<p class="sl">${TX.rec}</p><div class="tiles">${rec.map(x=>tile(k,x.t.id,x.why)).join('')}</div>`:''}
+  ${pics.length?`<p class="sl">${TX.myPhotos}</p><div class="tiles">${pics.map(f=>`<button class="tile${e.bg==='photo:'+f.id?' on':''}" data-setbg="photo:${esc(f.id)}"><img data-src="${esc(f.id)}" alt=""></button>`).join('')}</div>`:''}
+  <p class="sl">${TX.all}</p><div class="tiles">${TH.map(t=>tile(k,t.id)).join('')}</div>
+  <div class="btns">${e.bg?`<button class="btn" data-setbg="">${TX.noBg}</button>`:''}<button class="btn" data-shx>${TX.close}</button></div></div>`;
+  shc.dataset.k=k;for(const t of shc.querySelectorAll('[data-th]'))t.style.backgroundImage=`url("${thURI(t.dataset.th)}")`;hydrate(shc);sheet.showModal();
+}
+async function setBg(k,v){const en=ent(k);en.bg=v;en.updatedAt=Date.now();await saveEntry(k);render(true)}
+shc.addEventListener('input',e=>{if(e.target.id==='qtxt'&&ed){ed.text=e.target.value;$('#qpv').textContent=ed.text||TX.ownPh}});
+shc.addEventListener('click',async e=>{const t=e.target;let b;
+  if(t.closest('[data-shx]'))return sheet.close();
+  if(b=t.closest('[data-setbg]')){const k=shc.dataset.k;sheet.close();return setBg(k,b.dataset.setbg)}
+  if(!ed)return;
+  if(b=t.closest('[data-qf],[data-qs],[data-qb]')){const g=b.parentElement;g.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+    if(b.dataset.qf)ed.ps.f=b.dataset.qf;if(b.dataset.qs)ed.ps.s=b.dataset.qs;if(b.dataset.qb)ed.ps.b=b.dataset.qb;$('#qpv').className=psCls(ed.ps);return}
+  if(b=t.closest('[data-myq]')){ed.text=meta.myPrompts[+b.dataset.myq]||'';$('#qtxt').value=ed.text;$('#qpv').textContent=ed.text;return}
+  if(t.closest('[data-qsave]')){const text=($('#qtxt').value||'').trim();if(!text)return toast(TX.empty);
+    const k=ed.k,en=ent(k);en.prompt=text;en.ps={...ed.ps};en.updatedAt=Date.now();
+    if(ed.custom){meta.myPrompts=[text,...(meta.myPrompts||[]).filter(x=>x!==text)].slice(0,12);saveMeta()}
+    sheet.close();await saveEntry(k);render(true);const ta=document.querySelector(`textarea[data-k="${k}"]`);ta?.scrollIntoView({block:'center'});ta?.focus()}
+});
+sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.close()});
+sheet.addEventListener('close',()=>{ed=null});
 
 /* ---------- start ---------- */
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;render(true)});
@@ -484,7 +654,7 @@ addEventListener('online',()=>render(true));addEventListener('offline',()=>rende
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){const old=TK;setToday();if(old!==TK&&view==='today'&&!document.activeElement?.matches('textarea')){cur={m:T.m,d:T.d};render()}}});
 (async()=>{
   try{const m=await idb.get('meta','app');if(m)meta={...meta,...m};startYear=meta.startYear||T.y;
-    for(const [k,v] of await idb.all('entries'))entries.set(k,{text:String(v.text||''),files:v.files||[],updatedAt:v.updatedAt||0,prompt:String(v.prompt||'')})}
+    for(const [k,v] of await idb.all('entries'))entries.set(k,{text:String(v.text||''),files:v.files||[],updatedAt:v.updatedAt||0,prompt:String(v.prompt||''),ps:v.ps||null,bg:String(v.bg||'')})}
   catch(err){toast('이 브라우저에서는 저장소를 열 수 없어요. 개인정보 보호 모드인지 확인해 주세요.')}
   ready=true;route();
 })();

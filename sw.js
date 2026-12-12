@@ -1,5 +1,5 @@
 // 다섯 해 — 오프라인 서비스 워커. 앱을 고치면 VERSION을 올려 주세요.
-const VERSION = 'daseot-hae-v6';
+const VERSION = 'daseot-hae-v7';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './gowun-batang-700.woff2',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
@@ -13,6 +13,16 @@ self.addEventListener('activate', e => {
 });
 // 캐시를 먼저 보여 주고, 인터넷이 되면 뒤에서 새 버전을 받아 둡니다.
 self.addEventListener('fetch', e => {
+  // 실마리 글꼴(구글 폰트)은 한 번 받으면 따로 보관해 오프라인에서도 씁니다. / Fonts are kept for offline use.
+  if (e.request.method === 'GET' && /^fonts\.(googleapis|gstatic)\.com$/.test(new URL(e.request.url).hostname)) {
+    e.respondWith(caches.open('gfonts').then(async c => {
+      const hit = await c.match(e.request);
+      if (hit) return hit;
+      try { const res = await fetch(e.request); if (res.ok || res.type === 'opaque') c.put(e.request, res.clone()); return res; }
+      catch (_) { return Response.error(); }
+    }));
+    return;
+  }
   const req = e.request;
   const url = new URL(req.url);
   // 영어판(/en/)과 육아 다이어리(/yuljae/)는 각자 서비스 워커가 맡습니다.
