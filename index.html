@@ -98,10 +98,24 @@ textarea::placeholder{color:var(--mute);opacity:.75}
 .f-sans{font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;--fm:1}.f-serif{font-family:"Gowun Batang","GB",serif;--fm:1.02}.f-hand{font-family:"Nanum Pen Script",cursive;--fm:1.4}.f-cute{font-family:"Gaegu",cursive;--fm:1.15}.f-bold{font-family:"Black Han Sans",sans-serif;--fm:1.02}
 .qt.b-none{background:none}.qt:not(.b-none){padding:3px 10px;border-radius:10px;-webkit-box-decoration-break:clone;box-decoration-break:clone;flex:0 1 auto}
 .b-yellow{background:#fff1b8;color:#4a3b00}.b-pink{background:#ffe0e6;color:#5a1a2a}.b-sky{background:#dcefff;color:#123a5a}.b-lilac{background:#ece3fb;color:#33205a}.b-mint{background:#dcf3e6;color:#13432c}.b-ink{background:#26335e;color:#fff}
-.card.bgd{background-color:var(--paper);background-size:cover;background-position:center;padding-bottom:70px}
-.card.bgd .yh{background:var(--glass);border-radius:12px;padding:6px 10px;margin:0 -6px}
-.card.bgd .sheet{background:var(--glass);border-radius:14px;padding:6px 12px 12px;margin:8px -6px 0}
-.cf{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.card.bgd .cf{position:absolute;right:12px;bottom:12px;margin:0}
+.card.bgd{overflow:hidden;isolation:isolate;color:var(--ink)}
+.bgl{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center;pointer-events:none;transition:opacity .15s}
+.card.bgd>:not(.bgl){position:relative;z-index:1}.card.bgd::before{z-index:2}
+.ink-d{--ink:#10141f;--mute:#262d3d;--line:rgba(16,20,31,.3);text-shadow:0 0 2px rgba(255,255,255,.95),0 0 7px rgba(255,255,255,.8)}
+.ink-l{--ink:#fff;--mute:#f1f3f8;--line:rgba(255,255,255,.45);text-shadow:0 0 2px rgba(0,0,0,.9),0 1px 7px rgba(0,0,0,.75)}
+.ink-d.busy{text-shadow:0 0 2px #fff,0 0 4px #fff,0 0 9px #fff,0 0 16px rgba(255,255,255,.85)}
+.ink-l.busy{text-shadow:0 0 2px #000,0 0 4px #000,0 0 9px rgba(0,0,0,.9),0 0 16px rgba(0,0,0,.7)}
+.ink-d textarea::placeholder,.ink-l textarea::placeholder{opacity:.95}
+.card.bgd .btn,.card.bgd .att,.card.bgd .qt:not(.b-none),.card.today.bgd .yh .ago{text-shadow:none}
+.cf{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.credit{font-size:11px;line-height:1.4;margin:8px 0 0;color:var(--mute);word-break:break-word}
+.bgpv{position:relative;min-height:110px;border-radius:14px;overflow:hidden;background:var(--paper);padding:14px 16px;box-shadow:inset 0 0 0 1px var(--rule);color:var(--ink)}
+.bgpv .pvt{margin:0;font:600 17px/1.6 var(--serif);white-space:pre-wrap}
+.opr{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px}.opr input{flex:1;accent-color:var(--acc);height:36px}.opr output{width:44px;text-align:right;font-variant-numeric:tabular-nums}
+label.btn{position:relative;overflow:hidden}label.btn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.bgpv>:not(.bgl){position:relative;z-index:1}
+.ink-d .btn:not(.red),.ink-d .add{background:rgba(255,255,255,.82);color:#10141f;border-color:rgba(16,20,31,.25)}
+.ink-l .btn:not(.red),.ink-l .add{background:rgba(16,20,31,.6);color:#fff;border-color:rgba(255,255,255,.4)}
+.wmf{display:flex;gap:8px}.wmf .srch{flex:1;min-width:0}
 .sheetd{width:min(96vw,520px);max-height:88vh;overflow:auto}.sh{padding:18px}.sh h3{font:700 20px/1.2 var(--serif);margin:0 0 10px}
 .sl{font-size:13px;color:var(--mute);margin:16px 0 6px;font-weight:600}
 .chips2{display:flex;flex-wrap:wrap;gap:6px}.chip{min-height:42px;border-radius:21px;border:1px solid var(--rule);background:var(--sheet);padding:0 14px;font-size:15px;max-width:100%;text-align:left}
@@ -262,7 +276,7 @@ const idb=(()=>{let dp;
     all:async s=>{const d=await open();return new Promise((res,rej)=>{const out=[];const c=d.transaction(s).objectStore(s).openCursor();c.onsuccess=()=>{const cu=c.result;if(cu){out.push([cu.key,cu.value]);cu.continue()}else res(out)};c.onerror=()=>rej(c.error)})}};
 })();
 async function saveEntry(k){const e=entries.get(k);
-  try{if(!has(e)&&!e.prompt){await idb.del('entries',k);entries.delete(k)}else await idb.put('entries',k,{text:e.text,files:e.files,updatedAt:e.updatedAt,prompt:e.prompt||'',ps:e.ps||null,bg:e.bg||''});setSt(k,'저장됨');paintStrip()}
+  try{if(!has(e)&&!e.prompt){await idb.del('entries',k);entries.delete(k)}else await idb.put('entries',k,{text:e.text,files:e.files,updatedAt:e.updatedAt,prompt:e.prompt||'',ps:e.ps||null,bg:e.bg||'',bgo:e.bgo??null,bgc:e.bgc||''});setSt(k,'저장됨');paintStrip()}
   catch(err){setSt(k,'저장 실패');toast(err?.name==='QuotaExceededError'?'휴대폰 저장 공간이 부족해요':'저장하지 못했어요')}}
 function queue(k,delay){setSt(k,'저장 중…');clearTimeout(timers[k]);timers[k]=setTimeout(()=>saveEntry(k),delay)}
 function setSt(k,t){const el=document.querySelector(`.card[data-k="${k}"] .st`);if(el)el.textContent=t}
@@ -477,7 +491,8 @@ async function backup(){
   try{
     say('백업 파일을 만드는 중…');
     const data={app:'daseot-hae',version:1,startYear,entries:{}},items=[];let txt='다섯 해 · 5년 일기\n\n';
-    for(const [k,e] of [...entries].sort()){if(!isKey(k)||!has(e))continue;data.entries[k]={text:e.text,files:e.files,updatedAt:e.updatedAt,prompt:e.prompt||'',ps:e.ps||null,bg:e.bg||''};
+    for(const [k,e] of [...entries].sort()){if(!isKey(k)||!has(e))continue;data.entries[k]={text:e.text,files:e.files,updatedAt:e.updatedAt,prompt:e.prompt||'',ps:e.ps||null,bg:e.bg||'',bgo:e.bgo??null,bgc:e.bgc||''};
+      if((e.bg||'').startsWith('img:')){const r=await idb.get('files',e.bg.slice(4));if(r)items.push({name:'bg/'+e.bg.slice(4),blob:r.blob})}
       txt+=`[${k}]\n${e.prompt?'Q. '+e.prompt+'\n':''}${e.text}\n${e.files.length?'첨부: '+e.files.map(f=>f.name).join(', ')+'\n':''}\n`;
       for(const f of e.files){const r=await idb.get('files',f.id);if(r)items.push({name:`media/${k}_${f.id}.${ext(f.name).toLowerCase()}`,blob:r.blob})}}
     items.unshift({name:'diary.json',blob:new Blob([JSON.stringify(data)])},{name:'일기.txt',blob:new Blob([txt])});
@@ -498,12 +513,13 @@ async function restore(file){
       for(const f of e.files||[]){if(files.some(x=>x.id===f.id))continue;const b=z[`media/${k}_${f.id}.${ext(f.name).toLowerCase()}`];if(!b)continue;
         await idb.put('files',f.id,{blob:new Blob([b],{type:f.type}),name:f.name,type:f.type,size:f.size,date:k});files.push(f)}
       const text=!cur||!cur.text.trim()?e.text:(e.updatedAt>(cur.updatedAt||0)?e.text:cur.text);
-      const newer=(e.updatedAt||0)>(cur?.updatedAt||0);entries.set(k,{text:String(text||''),files,updatedAt:Math.max(e.updatedAt||0,cur?.updatedAt||0),prompt:String((newer?e.prompt||cur?.prompt:cur?.prompt||e.prompt)||''),ps:(newer?e.ps||cur?.ps:cur?.ps||e.ps)||null,bg:String((newer?e.bg||cur?.bg:cur?.bg||e.bg)||'')});await saveEntry(k);n++}
+      const newer=(e.updatedAt||0)>(cur?.updatedAt||0);entries.set(k,{text:String(text||''),files,updatedAt:Math.max(e.updatedAt||0,cur?.updatedAt||0),prompt:String((newer?e.prompt||cur?.prompt:cur?.prompt||e.prompt)||''),ps:(newer?e.ps||cur?.ps:cur?.ps||e.ps)||null,bg:String((newer?e.bg||cur?.bg:cur?.bg||e.bg)||''),bgo:(newer?e.bgo??cur?.bgo:cur?.bgo??e.bgo)??null,bgc:String((newer?e.bgc||cur?.bgc:cur?.bgc||e.bgc)||'')});
+      {const nb=entries.get(k).bg;if(nb.startsWith('img:')&&z['bg/'+nb.slice(4)]&&!(await idb.get('files',nb.slice(4))))await idb.put('files',nb.slice(4),{blob:new Blob([z['bg/'+nb.slice(4)]],{type:'image/jpeg'}),name:'background',type:'image/jpeg',bgOnly:true})}await saveEntry(k);n++}
     render(true);say(`${n}일의 기록을 복원했어요.`);toast(`${n}일의 기록을 복원했어요`);
   }catch(err){say('다섯 해 백업 파일이 아니거나 읽을 수 없어요.')}
 }
 
-const TX={"fonts": [{"id": "sans", "n": "기본"}, {"id": "serif", "n": "바탕"}, {"id": "hand", "n": "손글씨"}, {"id": "cute", "n": "귀여운"}, {"id": "bold", "n": "굵게"}], "editQ": "눌러서 실마리 꾸미기", "clearQ": "질문 지우기", "ownTitle": "실마리 직접 정하기", "editTitle": "실마리 꾸미기", "ownPh": "오늘 나에게 묻고 싶은 질문을 적어 보세요", "mine": "내가 만든 실마리", "font": "글꼴", "size": "크기", "sizes": ["작게", "보통", "크게"], "bgc": "글자 배경", "bgs": ["없음", "노랑", "분홍", "하늘", "라벤더", "민트", "남색"], "sw": "가", "preview": "미리보기", "save": "저장", "cancel": "취소", "empty": "질문을 적어 주세요", "bgTitle": "일기 배경 고르기", "bgHow": "일기 글과 실마리 속 낱말, 계절, 요일, 기념일을 보고 어울리는 그림을 골라 드려요.", "rec": "이 일기에 어울리는 배경", "all": "모든 그림", "myPhotos": "내 사진으로", "noBg": "배경 없애기", "close": "닫기", "bgRec": "추천 배경", "bgPick": "배경 고르기", "bgChange": "배경 바꾸기", "th": {"blossom": "봄꽃", "garden": "새싹 정원", "sea": "여름 바다", "sunny": "맑은 날", "rain": "비 오는 날", "autumn": "가을 낙엽", "snow": "겨울 눈", "night": "별밤", "coffee": "커피 한 잔", "love": "사랑과 가족", "party": "축하", "sunrise": "해돋이", "notebook": "공책", "picnic": "피크닉", "travel": "여행", "calm": "고요함"}};
+const TX={"fonts": [{"id": "sans", "n": "기본"}, {"id": "serif", "n": "바탕"}, {"id": "hand", "n": "손글씨"}, {"id": "cute", "n": "귀여운"}, {"id": "bold", "n": "굵게"}], "editQ": "눌러서 실마리 꾸미기", "clearQ": "질문 지우기", "ownTitle": "실마리 직접 정하기", "editTitle": "실마리 꾸미기", "ownPh": "오늘 나에게 묻고 싶은 질문을 적어 보세요", "mine": "내가 만든 실마리", "font": "글꼴", "size": "크기", "sizes": ["작게", "보통", "크게"], "bgc": "글자 배경", "bgs": ["없음", "노랑", "분홍", "하늘", "라벤더", "민트", "남색"], "sw": "가", "preview": "미리보기", "save": "저장", "cancel": "취소", "empty": "질문을 적어 주세요", "bgTitle": "일기 배경 고르기", "bgHow": "일기 글과 실마리 속 낱말, 계절, 요일, 기념일을 보고 어울리는 그림을 골라 드려요.", "rec": "이 일기에 어울리는 배경", "all": "모든 그림", "myPhotos": "내 사진으로", "noBg": "배경 없애기", "close": "닫기", "bgRec": "추천 배경", "bgPick": "배경 고르기", "bgChange": "배경 바꾸기", "th": {"blossom": "봄꽃", "garden": "새싹 정원", "sea": "여름 바다", "sunny": "맑은 날", "rain": "비 오는 날", "autumn": "가을 낙엽", "snow": "겨울 눈", "night": "별밤", "coffee": "커피 한 잔", "love": "사랑과 가족", "party": "축하", "sunrise": "해돋이", "notebook": "공책", "picnic": "피크닉", "travel": "여행", "calm": "고요함", "rainbow": "무지개", "fireworks": "불꽃놀이", "city": "도시의 밤", "lake": "호수", "clouds": "구름", "watermelon": "수박", "paws": "발자국", "music": "음악", "books": "책장", "plaid": "체크무늬", "dots": "물방울무늬", "seigaiha": "물결무늬", "stars": "별 스티커", "forest": "숲", "tulips": "튤립", "candle": "촛불"}, "pvSample": "오늘의 일기가 이렇게 보여요.", "opacity": "그림 진하기", "inkNote": "글씨 색과 테두리는 그림의 밝기를 보고 가장 잘 읽히도록 자동으로 맞춰져요.", "fromAlbum": "사진첩에서 고르기", "fromWeb": "인터넷에서 찾기", "webTitle": "자유 이용 사진 찾기 (위키미디어 공용)", "webPh": "예: snow, ocean, flowers", "search": "찾기", "webNote": "영어로 찾으면 결과가 더 많아요. 고른 사진은 이 기기에 저장되어 오프라인에서도 보여요.", "needNet": "인터넷에 연결되어 있을 때만 찾을 수 있어요.", "searching": "찾는 중…", "noResult": "찾은 사진이 없어요. 다른 낱말로 찾아보세요.", "webPick": "마음에 드는 사진을 누르면 배경이 돼요. 출처는 카드 아래에 표시돼요.", "webFail": "사진을 가져오지 못했어요. 잠시 뒤 다시 해 보세요.", "downloading": "사진을 내려받는 중…", "webDone": "배경으로 정했어요.", "done": "완료", "notImage": "그림 파일만 배경으로 쓸 수 있어요", "full": "휴대폰 저장 공간이 부족해요", "saveFail": "배경을 저장하지 못했어요"};
 /* ---------- 실마리 꾸미기 · 일기 배경 (decorate prompts · diary backgrounds) ---------- */
 const QF=TX.fonts,QS=['s','m','l'],QB=['none','yellow','pink','sky','lilac','mint','ink'];
 const okPS=p=>({f:QF.some(x=>x.id===p?.f)?p.f:'sans',s:QS.includes(p?.s)?p.s:'m',b:QB.includes(p?.b)?p.b:'none'});
@@ -528,7 +544,25 @@ const TH=[
  {id:'notebook',kw:['회사','업무','공부','회의','시험','숙제','책','독서','배웠','배움','\\bwork','office','study','meeting','exam','\\bbook','\\bread','learn']},
  {id:'picnic',wd:{0:.5,6:.5},kw:['점심','저녁','밥','음식','맛있','요리','식당','먹었','김밥','도시락','lunch','dinner','food','meal','\\bcook','restaurant','delicious','\\bate\\b']},
  {id:'travel',kw:['여행','등산','산에','기차','비행기','드라이브','바람 쐬','travel','\\btrip\\b','mountain','\\bhike','train','flight','\\bdrive']},
- {id:'calm',kw:['쉬었','휴식','평화','조용','명상','힐링','여유','\\brest\\b','calm','peace','quiet','relax']}];
+ {id:'calm',kw:['쉬었','휴식','평화','조용','명상','힐링','여유','\\brest\\b','calm','peace','quiet','relax']},
+ {id:'rainbow',kw:['무지개','희망','rainbow','\\bhope']},
+ {id:'fireworks',sp:{'12-31':2,'1-1':1},kw:['불꽃','축제','폭죽','firework','festival']},
+ {id:'city',kw:['도시','야경','퇴근','빌딩','서울','\\bcity','downtown','commute']},
+ {id:'lake',kw:['호수','강가','물가','\\blake','river']},
+ {id:'clouds',kw:['구름','하늘','cloud','\\bsky\\b']},
+ {id:'watermelon',se:'summer',kw:['수박','과일','watermelon','fruit']},
+ {id:'paws',kw:['강아지','고양이','반려','puppy','\\bdogs?\\b','\\bcats?\\b','\\bpets?\\b']},
+ {id:'music',kw:['노래','음악','피아노','기타','콘서트','\\bsong','music','piano','guitar','concert']},
+ {id:'books',kw:['책','독서','도서관','소설','\\bbook','\\bread','library','novel']},
+ {id:'plaid',se:'autumn',kw:['따뜻','포근','담요','cozy','blanket','\\bwarm']},
+ {id:'dots',kw:['귀여','장난','놀이','\\bcute','\\bplay','\\bfun\\b']},
+ {id:'seigaiha',kw:['물결','차분','잔잔','ripple','gentle']},
+ {id:'stars',kw:['칭찬','잘했','최고','뿌듯','proud','great job','well done']},
+ {id:'forest',kw:['숲','캠핑','나무','forest','\\btrees?\\b','camping']},
+ {id:'tulips',se:'spring',kw:['튤립','꽃다발','tulip','bouquet']},
+ {id:'candle',kw:['촛불','기도','위로','추모','candle','\\bpray','comfort']}];
+/* 인터넷(위키미디어 공용) 검색어: 영어가 결과가 가장 많습니다 */
+const TQ={blossom:'cherry blossom',garden:'flower garden',sea:'sea beach',sunny:'sunny meadow',rain:'rain window',autumn:'autumn leaves',snow:'snow landscape',night:'starry night sky',coffee:'coffee cup',love:'family hands',party:'celebration balloons',sunrise:'sunrise',notebook:'notebook desk',picnic:'picnic',travel:'mountain landscape',calm:'calm lake',rainbow:'rainbow',fireworks:'fireworks',city:'city night',lake:'lake reflection',clouds:'clouds sky',watermelon:'watermelon',paws:'puppy',music:'music instrument',books:'books library',plaid:'cozy blanket',dots:'pattern',seigaiha:'water ripples',stars:'stars',forest:'forest',tulips:'tulips',candle:'candle light'};
 const thName=id=>TX.th[id]||id;
 /* 추천: 일기 글·실마리 속 낱말(가장 큼) + 계절 + 그 해의 요일 + 기념일로 점수를 매깁니다 */
 function recommend(k){
@@ -586,55 +620,123 @@ function thSVG(id){
     +rep(5,()=>{const x=R(40,360),y=R(40,260);return `<path d="M${x} ${y-24} q6 -10 16 -14" stroke="#5a8a3a" stroke-width="2.5" fill="none"/><circle cx="${(x-5).toFixed(1)}" cy="${y}" r="9" fill="#d6324a"/><circle cx="${(x+9).toFixed(1)}" cy="${(y+4).toFixed(1)}" r="9" fill="#e0405a"/><path d="M${x-5} ${y-9} L${x} ${y-24} L${x+9} ${y-5}" stroke="#5a8a3a" stroke-width="2" fill="none"/>`});break;
   case 'travel':b=g('#cfe2ff','#f6fbff')+`<circle cx="320" cy="60" r="22" fill="#ffd45c"/>`+cloud(60,70,.9,'#fff')
     +`<path d="M-20 230 L90 110 L170 200 L250 100 L420 240 L420 300 L-20 300Z" fill="#b3c4e6"/><path d="M90 110 L72 130 L88 126 L100 134 L108 130Z M250 100 L232 120 L250 116 L262 124 L272 118Z" fill="#fff"/><path d="M-20 260 L70 190 L150 240 L260 170 L420 270 L420 300 L-20 300Z" fill="#8ea6d6"/><path d="M-20 300 L-20 280 Q200 240 420 290 L420 300Z" fill="#6a84bd"/><path d="M180 300 Q200 270 230 262 L240 262 Q215 275 222 300Z" fill="#efe6d6"/>`;break;
+  case 'rainbow':b=g('#e6f2ff','#fffaf0')+['#ff6b4a','#ffa64a','#f2d14a','#7cc26b','#2f8fce','#8e5bd6'].map((c,i)=>`<circle cx="200" cy="310" r="${190-i*17}" stroke="${c}" stroke-width="17" fill="none"/>`).join('')+cloud(10,282,1.3,'#fff')+cloud(320,282,1.3,'#fff');break;
+  case 'fireworks':b=g('#12183a','#2c3164')+rep(5,i=>{const x=R(50,350),y=R(50,190),c=RIB[i%5],L=R(30,52);return rep(22,j=>{const a=j*Math.PI/11;return `<line x1="${(x+Math.cos(a)*8).toFixed(1)}" y1="${(y+Math.sin(a)*8).toFixed(1)}" x2="${(x+Math.cos(a)*L).toFixed(1)}" y2="${(y+Math.sin(a)*L).toFixed(1)}" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/><circle cx="${(x+Math.cos(a)*(L+6)).toFixed(1)}" cy="${(y+Math.sin(a)*(L+6)).toFixed(1)}" r="2" fill="${c}"/>`})})+rep(40,()=>`<circle cx="${R(0,400)}" cy="${R(0,300)}" r="${R(.5,1.4)}" fill="#fff" opacity=".7"/>`);break;
+  case 'city':b=g('#2a3466','#f6a77a')+`<circle cx="300" cy="150" r="40" fill="#ffd28a" opacity=".9"/>`+rep(16,i=>{const w=R(20,34),h=R(70,190),x=i*26-10;return `<rect x="${x}" y="${(300-h).toFixed(1)}" width="${w}" height="${h}" fill="${pick(['#1f2547','#262d55','#1a1f3d'])}"/>`+rep(Math.floor(h/22),j=>r()>.45?`<rect x="${(x+5).toFixed(1)}" y="${(300-h+8+j*20).toFixed(1)}" width="5" height="7" fill="#ffd98a"/><rect x="${(x+13).toFixed(1)}" y="${(300-h+8+j*20).toFixed(1)}" width="5" height="7" fill="#ffd98a" opacity=".7"/>`:'')});break;
+  case 'lake':b=g('#cfe6ff','#ffffff')+`<path d="M-10 180 L80 90 L150 150 L230 70 L330 160 L410 110 L410 180Z" fill="#7d96c9"/><rect y="180" width="400" height="120" fill="#a9c9ea"/><path d="M-10 180 L80 270 L150 210 L230 290 L330 200 L410 250 L410 180Z" fill="#7d96c9" opacity=".35"/>`+rep(8,()=>`<line x1="${R(20,300)}" y1="${R(200,290)}" x2="${R(60,380)}" y2="${R(200,290)}" stroke="#fff" stroke-width="1.5" opacity=".6"/>`);break;
+  case 'clouds':b=g('#b9d7ff','#fff0f5')+rep(9,()=>cloud(R(-30,380),R(30,280),R(.6,1.8),'#fff'));break;
+  case 'watermelon':b=`<rect width="400" height="300" fill="#fff4f2"/>`+rep(9,()=>{const x=R(20,380),y=R(20,280);return `<g transform="translate(${x} ${y}) rotate(${R(-40,40)|0})"><path d="M-30 0 A30 30 0 0 0 30 0Z" fill="#3f8a4a"/><path d="M-26 0 A26 26 0 0 0 26 0Z" fill="#ff5a6e"/>${rep(5,j=>`<ellipse cx="${-14+j*7}" cy="${8+(j%2)*5}" rx="1.6" ry="2.6" fill="#222"/>`)}</g>`});break;
+  case 'paws':b=`<rect width="400" height="300" fill="#fff8ef"/>`+rep(11,i=>{const x=30+i*34+R(-6,6),y=270-i*22+(i%2?14:-14);return `<g fill="#c9a88d" opacity=".75" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(40)"><ellipse rx="9" ry="8" cy="4"/><circle cx="-9" cy="-8" r="3.6"/><circle cx="-3" cy="-12" r="3.6"/><circle cx="4" cy="-12" r="3.6"/><circle cx="10" cy="-8" r="3.6"/></g>`});break;
+  case 'music':b=`<rect width="400" height="300" fill="#f6f3ff"/>`+rep(3,i=>rep(5,j=>`<line x1="0" y1="${50+i*90+j*8}" x2="400" y2="${50+i*90+j*8}" stroke="#c8bde6" stroke-width="1.2"/>`))+rep(14,()=>{const x=R(20,380),y=50+Math.floor(r()*3)*90+Math.floor(r()*5)*8,c=pick(RIB);return `<ellipse cx="${x}" cy="${y}" rx="6" ry="4.5" fill="${c}" transform="rotate(-20 ${x} ${y})"/><line x1="${(x+5.5).toFixed(1)}" y1="${y}" x2="${(x+5.5).toFixed(1)}" y2="${y-30}" stroke="${c}" stroke-width="2"/>`});break;
+  case 'books':b=`<rect width="400" height="300" fill="#fbf6ee"/>`+rep(3,i=>{let x=8,o='';while(x<392){const w=R(12,26),h=R(52,76);o+=`<rect x="${x.toFixed(1)}" y="${(i*100+92-h).toFixed(1)}" width="${w}" height="${h}" rx="2" fill="${pick(['#c2401f','#2f8fce','#f2b134','#8e5bd6','#3f8a6a','#e05a8a','#26335e'])}" opacity=".85"/>`;x+=w+2}return o+`<rect y="${i*100+92}" width="400" height="8" fill="#a8714f"/>`});break;
+  case 'plaid':b=`<rect width="400" height="300" fill="#fdf6ee"/>`+rep(9,i=>`<rect x="${i*48}" width="22" height="300" fill="#c2401f" opacity=".13"/><rect y="${i*48}" width="400" height="22" fill="#c2401f" opacity=".13"/><rect x="${i*48+30}" width="4" height="300" fill="#26335e" opacity=".18"/><rect y="${i*48+30}" width="400" height="4" fill="#26335e" opacity=".18"/>`);break;
+  case 'dots':b=`<rect width="400" height="300" fill="#fff"/>`+rep(13,i=>rep(10,j=>`<circle cx="${i*32+(j%2?16:0)}" cy="${j*32+8}" r="7" fill="${RIB[(i+j)%5]}" opacity=".5"/>`));break;
+  case 'seigaiha':b=`<rect width="400" height="300" fill="#eaf3fb"/>`+rep(8,j=>rep(10,i=>{const x=i*44+(j%2?22:0),y=j*22+22;return [30,22,14,6].map((rr,q)=>`<circle cx="${x}" cy="${y}" r="${rr}" fill="${q%2?'#eaf3fb':'#2f8fce'}" opacity="${q%2?1:.55}"/>`).join('')}));break;
+  case 'stars':b=`<rect width="400" height="300" fill="#fff9e6"/>`+rep(26,()=>{const x=R(10,390),y=R(10,290),k=R(.6,1.6);return `<path d="M0 -12 L3.5 -4 12 -3.7 5.5 2 7.4 10.5 0 6 -7.4 10.5 -5.5 2 -12 -3.7 -3.5 -4Z" fill="${pick(RIB)}" transform="translate(${x} ${y}) rotate(${R(-20,20)|0}) scale(${k})"/>`});break;
+  case 'forest':b=g('#e3eeff','#f4fbf2')+[['#8fb39a',150,12],['#5a8a6a',200,10],['#3f6e55',250,9]].map(([c,yb,n])=>rep(n,i=>{const x=i*(420/n)-10+R(-8,8),h=R(60,110);return `<path d="M${x} ${yb-h} L${(x+h*.32).toFixed(1)} ${yb} L${(x-h*.32).toFixed(1)} ${yb}Z" fill="${c}"/>`})+`<rect y="${yb}" width="400" height="${300-yb}" fill="${c}"/>`).join('');break;
+  case 'tulips':b=g('#fff0f4','#ffffff')+rep(9,i=>{const x=25+i*44+R(-6,6),h=R(90,170),c=pick(['#ff6b4a','#e05a8a','#f2b134','#8e5bd6']);return `<path d="M${x} 300 L${x} ${300-h}" stroke="#4e9a52" stroke-width="4"/><path d="M${x} ${300-h*.45} q-22 -10 -26 -34 q18 4 26 26" fill="#6fb36a"/><path d="M${x-14} ${300-h} q0 -26 14 -30 q14 4 14 30 q-6 12 -14 12 q-8 0 -14 -12Z" fill="${c}"/><path d="M${x} ${300-h-30} l-6 16 6 -6 6 6Z" fill="#fff" opacity=".3"/>`});break;
+  case 'candle':b=g('#2b1d1a','#4a2e24').replace('<defs>','<defs><radialGradient id="rg"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>')+[[110,150],[200,120],[290,165]].map(([x,h])=>`<circle cx="${x}" cy="${300-h-22}" r="60" fill="url(#rg)"/><rect x="${x-16}" y="${300-h}" width="32" height="${h}" rx="4" fill="#f6ead8"/><path d="M${x} ${300-h-34} q9 14 0 24 q-9 -10 0 -24Z" fill="#ffb347"/>`).join('');break;
   default:b=`<defs><filter id="f" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="28"/></filter></defs><rect width="400" height="300" fill="#fbfaff"/><g filter="url(#f)">`+rep(7,i=>`<circle cx="${R(0,400)}" cy="${R(0,300)}" r="${R(60,110)}" fill="${RIB[i%5]}" opacity=".22"/>`)+`</g>`;
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">${b}</svg>`;
 }
+/* ---------- 일기 배경: 글씨 바로 뒤에 깔리는 그림 ----------
+   bg 값: 그림 id | 'photo:<첨부 id>' | 'img:<배경 전용 id>'(사진첩·인터넷에서 가져옴). bgo: 진하기 0.15~1, bgc: 출처 표기 */
+const bgKind=v=>!v?'':v.startsWith('photo:')?'photo':v.startsWith('img:')?'img':'th';
+const defOp=v=>bgKind(v)==='th'?1:.85;
+const opOf=e=>Math.min(1,Math.max(.15,+(e?.bgo??defOp(e?.bg))||1));
+async function bgSrc(v){const t=bgKind(v);if(t==='th')return TH.some(x=>x.id===v)?thURI(v):'';if(t)return await fileURL(v.slice(t==='photo'?6:4));return ''}
+/* 글씨 대비 자동 조정: 그림을 작게 줄여 밝기와 얼룩짐을 재고, 진하기와 화면 모드까지 반영해 글자색과 테두리 빛을 고릅니다 */
+const lumCache={};
+function measure(src){return lumCache[src]||(lumCache[src]=new Promise(res=>{const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=48;c.height=36;const x=c.getContext('2d');x.drawImage(im,0,0,48,36);const d=x.getImageData(0,0,48,36).data;let s=0,s2=0,n=0;
+  for(let i=0;i<d.length;i+=4){const l=(.2126*d[i]+.7152*d[i+1]+.0722*d[i+2])/255;s+=l;s2+=l*l;n++}const m=s/n;res({m,sd:Math.sqrt(Math.max(0,s2/n-m*m))})}catch(_){res({m:.5,sd:.3})}};im.onerror=()=>res({m:.5,sd:.3});im.src=src}))}
+const darkUI=()=>matchMedia('(prefers-color-scheme: dark)').matches;
+async function applyInk(el,src,op){const {m,sd}=await measure(src),paper=darkUI()?.1:1,eff=op*m+(1-op)*paper;
+  el.classList.toggle('ink-d',eff>=.5);el.classList.toggle('ink-l',eff<.5);el.classList.toggle('busy',sd*op>.16)}
+async function paintLayer(el,v,op){let l=el.querySelector(':scope>.bgl');if(!v){l?.remove();el.classList.remove('bgd','ink-d','ink-l','busy');return}
+  if(!l){l=document.createElement('div');l.className='bgl';el.prepend(l)}el.classList.add('bgd');l.style.opacity=op;
+  const src=await bgSrc(v);if(!src){l.remove();el.classList.remove('bgd');return}l.style.backgroundImage=`url("${src}")`;applyInk(el,src,op)}
+function paintBgs(root){for(const c of root.querySelectorAll('.card[data-k]')){const e=entries.get(c.dataset.k);paintLayer(c,e?.bg||'',opOf(e))}}
 function cardFoot(k){
   const e=entries.get(k);if(!has(e))return '';
-  if(e.bg)return `<div class="cf"><button class="btn sm" data-bg-pick="${k}">${TX.bgChange}</button></div>`;
+  const cr=e.bg&&e.bgc?`<p class="credit">${esc(e.bgc)}</p>`:'';
+  if(e.bg)return `<div class="cf"><button class="btn sm" data-bg-pick="${k}">${TX.bgChange}</button></div>${cr}`;
   const r=recommend(k)[0];
   return `<div class="cf">${r?`<button class="btn sm red" data-bg-auto="${k}">${TX.bgRec} · ${esc(thName(r.t.id))}</button>`:''}<button class="btn sm" data-bg-pick="${k}">${TX.bgPick}</button></div>`;
 }
-function paintBgs(root){
-  for(const c of root.querySelectorAll('.card[data-k]')){
-    const e=entries.get(c.dataset.k),bg=e?.bg||'';
-    c.classList.toggle('bgd',!!bg);
-    if(!bg){c.style.backgroundImage='';continue}
-    if(bg.startsWith('photo:'))fileURL(bg.slice(6)).then(u=>{if(u)c.style.backgroundImage=`url("${u}")`});
-    else if(TH.some(t=>t.id===bg))c.style.backgroundImage=`url("${thURI(bg)}")`;
-  }
-}
-function updFoot(k){const c=document.querySelector(`.card[data-k="${k}"]`);if(!c)return;const f=c.querySelector('.cf'),h=cardFoot(k);
-  if(f){if(h)f.outerHTML=h;else f.remove()}else if(h)c.insertAdjacentHTML('beforeend',h)}
+function updFoot(k){const c=document.querySelector(`.card[data-k="${k}"]`);if(!c)return;c.querySelectorAll(':scope>.cf,:scope>.credit').forEach(x=>x.remove());const h=cardFoot(k);if(h)c.insertAdjacentHTML('beforeend',h)}
 
 /* 공용 아래 시트: 실마리 편집기와 배경 고르기 */
-const sheet=$('#sheet'),shc=$('#shc');let ed=null;
+const sheet=$('#sheet'),shc=$('#shc');let ed=null,wm=[];
 function openQ(k,text,ps,custom){ed={k,text:text||'',ps:okPS(ps),custom};const o=ed.ps;
   shc.innerHTML=`<div class="sh"><h3>${custom?TX.ownTitle:TX.editTitle}</h3>
   <textarea id="qtxt" class="qin" maxlength="140" rows="2" placeholder="${TX.ownPh}">${esc(ed.text)}</textarea>
   ${custom&&meta.myPrompts?.length?`<p class="sl">${TX.mine}</p><div class="chips2">${meta.myPrompts.map((p,i)=>`<button class="chip" data-myq="${i}">${esc(p)}</button>`).join('')}</div>`:''}
-  <p class="sl">${TX.font}</p><div class="chips2" data-g="f">${QF.map(f=>`<button class="chip f-${f.id}${o.f===f.id?' on':''}" data-qf="${f.id}">${f.n}</button>`).join('')}</div>
-  <p class="sl">${TX.size}</p><div class="chips2" data-g="s">${QS.map((s,i)=>`<button class="chip${o.s===s?' on':''}" data-qs="${s}">${TX.sizes[i]}</button>`).join('')}</div>
-  <p class="sl">${TX.bgc}</p><div class="chips2" data-g="b">${QB.map((b,i)=>`<button class="sw b-${b}${o.b===b?' on':''}" data-qb="${b}" aria-label="${TX.bgs[i]}" title="${TX.bgs[i]}">${b==='none'?'×':TX.sw}</button>`).join('')}</div>
+  <p class="sl">${TX.font}</p><div class="chips2">${QF.map(f=>`<button class="chip f-${f.id}${o.f===f.id?' on':''}" data-qf="${f.id}">${f.n}</button>`).join('')}</div>
+  <p class="sl">${TX.size}</p><div class="chips2">${QS.map((s,i)=>`<button class="chip${o.s===s?' on':''}" data-qs="${s}">${TX.sizes[i]}</button>`).join('')}</div>
+  <p class="sl">${TX.bgc}</p><div class="chips2">${QB.map((b,i)=>`<button class="sw b-${b}${o.b===b?' on':''}" data-qb="${b}" aria-label="${TX.bgs[i]}" title="${TX.bgs[i]}">${b==='none'?'×':TX.sw}</button>`).join('')}</div>
   <p class="sl">${TX.preview}</p><div class="pv"><div class="q"><b>Q.</b><span class="${psCls(o)}" id="qpv">${esc(ed.text||TX.ownPh)}</span></div></div>
   <div class="btns"><button class="btn red" data-qsave>${TX.save}</button><button class="btn" data-shx>${TX.cancel}</button></div></div>`;
   sheet.showModal();if(custom)setTimeout(()=>$('#qtxt')?.focus(),50);
 }
 const tile=(k,id,why)=>`<button class="tile${entries.get(k)?.bg===id?' on':''}" data-setbg="${id}" data-th="${id}"><span>${esc(thName(id))}${why?`<small>${esc(why)}</small>`:''}</span></button>`;
-function openBg(k){const e=ent(k),rec=recommend(k).slice(0,3),pics=e.files.filter(f=>kind(f)==='img');ed=null;
-  shc.innerHTML=`<div class="sh"><h3>${TX.bgTitle}</h3><p class="small" style="margin-top:0">${TX.bgHow}</p>
+function openBg(k){const e=ent(k),rec=recommend(k).slice(0,3),pics=e.files.filter(f=>kind(f)==='img');ed=null;wm=[];
+  const q=TQ[rec[0]?.t.id]||'';
+  shc.innerHTML=`<div class="sh"><h3>${TX.bgTitle}</h3>
+  <div class="bgpv" id="bgpv"><p class="pvt">${esc((e.text||'').slice(0,90)||TX.pvSample)}</p></div>
+  <div class="opr" ${e.bg?'':'hidden'} id="opr"><label for="bgop">${TX.opacity}</label><input type="range" id="bgop" min="15" max="100" step="5" value="${Math.round(opOf(e)*100)}"><output id="bgopv">${Math.round(opOf(e)*100)}%</output></div>
+  <p class="small" style="margin:6px 0 0">${TX.inkNote}</p>
+  <div class="btns"><label class="btn red">${TX.fromAlbum}<input type="file" accept="image/*" id="bgfile"></label><button class="btn" data-wmopen>${TX.fromWeb}</button>${e.bg?`<button class="btn" data-setbg="">${TX.noBg}</button>`:''}</div>
+  <div id="wmbox" hidden><p class="sl">${TX.webTitle}</p><form class="wmf" id="wmf"><input class="srch" id="wmq" type="search" value="${esc(q)}" placeholder="${TX.webPh}" aria-label="${TX.webTitle}"><button class="btn">${TX.search}</button></form><p class="small" id="wmmsg">${TX.webNote}</p><div class="tiles" id="wmres"></div></div>
   ${rec.length?`<p class="sl">${TX.rec}</p><div class="tiles">${rec.map(x=>tile(k,x.t.id,x.why)).join('')}</div>`:''}
   ${pics.length?`<p class="sl">${TX.myPhotos}</p><div class="tiles">${pics.map(f=>`<button class="tile${e.bg==='photo:'+f.id?' on':''}" data-setbg="photo:${esc(f.id)}"><img data-src="${esc(f.id)}" alt=""></button>`).join('')}</div>`:''}
-  <p class="sl">${TX.all}</p><div class="tiles">${TH.map(t=>tile(k,t.id)).join('')}</div>
-  <div class="btns">${e.bg?`<button class="btn" data-setbg="">${TX.noBg}</button>`:''}<button class="btn" data-shx>${TX.close}</button></div></div>`;
-  shc.dataset.k=k;for(const t of shc.querySelectorAll('[data-th]'))t.style.backgroundImage=`url("${thURI(t.dataset.th)}")`;hydrate(shc);sheet.showModal();
+  <p class="sl">${TX.all} ${TH.length}</p><div class="tiles">${TH.map(t=>tile(k,t.id)).join('')}</div>
+  <div class="btns"><button class="btn" data-shx>${TX.done}</button></div></div>`;
+  shc.dataset.k=k;for(const t of shc.querySelectorAll('[data-th]'))t.style.backgroundImage=`url("${thURI(t.dataset.th)}")`;hydrate(shc);
+  paintLayer($('#bgpv'),e.bg||'',opOf(e));sheet.showModal();
 }
-async function setBg(k,v){const en=ent(k);en.bg=v;en.updatedAt=Date.now();await saveEntry(k);render(true)}
-shc.addEventListener('input',e=>{if(e.target.id==='qtxt'&&ed){ed.text=e.target.value;$('#qpv').textContent=ed.text||TX.ownPh}});
+/* 배경 정하기: 사진첩·인터넷에서 가져온 그림은 배경 전용으로 이 기기에 보관하고, 바꾸면 예전 것은 지웁니다 */
+async function setBg(k,v,credit){const en=ent(k),old=en.bg||'';
+  if(old!==v){en.bg=v;en.bgo=defOp(v);en.bgc=credit||'';if(bgKind(old)==='img')idb.del('files',old.slice(4)).catch(()=>{})}
+  en.updatedAt=Date.now();await saveEntry(k);
+  const pv=$('#bgpv');if(sheet.open&&pv){paintLayer(pv,v,opOf(en));const o=$('#opr');if(o){o.hidden=!v;$('#bgop').value=Math.round(opOf(en)*100);$('#bgopv').textContent=Math.round(opOf(en)*100)+'%'}
+    shc.querySelectorAll('.tile').forEach(t=>t.classList.toggle('on',t.dataset.setbg===v))}
+  const c=document.querySelector(`.card[data-k="${k}"]`);if(c){paintLayer(c,v,opOf(en));updFoot(k)}
+}
+async function importBlob(k,blob,credit){
+  if(!blob||!/^image\//.test(blob.type||'image/'))return toast(TX.notImage);
+  try{const id=uid();await navigator.storage?.persist?.().catch(()=>{});await idb.put('files',id,{blob,name:'background',type:blob.type||'image/jpeg',size:blob.size,bgOnly:true});await setBg(k,'img:'+id,credit)}
+  catch(err){toast(err?.name==='QuotaExceededError'?TX.full:TX.saveFail)}
+}
+/* 위키미디어 공용(자유 이용 사진) 검색: 열쇠 없이 쓰는 공개 API */
+async function wmSearch(q){const box=$('#wmres'),msg=$('#wmmsg');if(!q.trim())return;
+  if(!navigator.onLine){msg.textContent=TX.needNet;return}
+  msg.textContent=TX.searching;box.innerHTML='';
+  try{const u='https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=24&prop=imageinfo&iiprop=url|extmetadata|mime&iiurlwidth=1280&gsrsearch='+encodeURIComponent(q+' filetype:bitmap');
+    const j=await (await fetch(u)).json();const strip=h=>{const d=document.createElement('div');d.innerHTML=String(h||'');return (d.textContent||'').trim()};
+    wm=Object.values(j?.query?.pages||{}).sort((a,b)=>(a.index||0)-(b.index||0)).map(p=>{const ii=p.imageinfo?.[0]||{},md=ii.extmetadata||{};
+      return {th:ii.thumburl||'',mime:ii.mime||'',artist:strip(md.Artist?.value).slice(0,60),lic:strip(md.LicenseShortName?.value)}}).filter(x=>/^https:\/\//.test(x.th)&&/jpeg|png|webp/.test(x.mime));
+    if(!wm.length){msg.textContent=TX.noResult;return}
+    msg.textContent=TX.webPick;
+    box.innerHTML=wm.map((x,i)=>`<button class="tile" data-wm="${i}" aria-label="${esc(x.artist||'')}"><img src="${esc(x.th)}" alt="" loading="lazy" referrerpolicy="no-referrer"></button>`).join('');
+  }catch(_){msg.textContent=TX.webFail}
+}
+shc.addEventListener('submit',e=>{if(e.target.id==='wmf'){e.preventDefault();wmSearch($('#wmq').value)}});
+shc.addEventListener('change',e=>{if(e.target.id==='bgfile'&&e.target.files[0]){importBlob(shc.dataset.k,e.target.files[0],'');e.target.value=''}});
+let opT;
+shc.addEventListener('input',e=>{
+  if(e.target.id==='qtxt'&&ed){ed.text=e.target.value;$('#qpv').textContent=ed.text||TX.ownPh;return}
+  if(e.target.id==='bgop'){const k=shc.dataset.k,en=ent(k),op=+e.target.value/100;en.bgo=op;$('#bgopv').textContent=e.target.value+'%';
+    paintLayer($('#bgpv'),en.bg,op);const c=document.querySelector(`.card[data-k="${k}"]`);if(c)paintLayer(c,en.bg,op);
+    clearTimeout(opT);opT=setTimeout(()=>{en.updatedAt=Date.now();saveEntry(k)},400)}
+});
 shc.addEventListener('click',async e=>{const t=e.target;let b;
   if(t.closest('[data-shx]'))return sheet.close();
-  if(b=t.closest('[data-setbg]')){const k=shc.dataset.k;sheet.close();return setBg(k,b.dataset.setbg)}
+  if(b=t.closest('[data-setbg]'))return setBg(shc.dataset.k,b.dataset.setbg,'');
+  if(t.closest('[data-wmopen]')){const w=$('#wmbox');w.hidden=false;w.scrollIntoView({block:'start',behavior:'smooth'});if($('#wmq').value&&!wm.length)wmSearch($('#wmq').value);return}
+  if(b=t.closest('[data-wm]')){const x=wm[+b.dataset.wm];if(!x)return;const msg=$('#wmmsg');msg.textContent=TX.downloading;
+    try{const r=await fetch(x.th);if(!r.ok)throw 0;await importBlob(shc.dataset.k,await r.blob(),[x.artist,x.lic,'Wikimedia Commons'].filter(Boolean).join(' · '));msg.textContent=TX.webDone}
+    catch(_){msg.textContent=TX.webFail}return}
   if(!ed)return;
   if(b=t.closest('[data-qf],[data-qs],[data-qb]')){const g=b.parentElement;g.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');
     if(b.dataset.qf)ed.ps.f=b.dataset.qf;if(b.dataset.qs)ed.ps.s=b.dataset.qs;if(b.dataset.qb)ed.ps.b=b.dataset.qb;$('#qpv').className=psCls(ed.ps);return}
@@ -654,7 +756,7 @@ addEventListener('online',()=>render(true));addEventListener('offline',()=>rende
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){const old=TK;setToday();if(old!==TK&&view==='today'&&!document.activeElement?.matches('textarea')){cur={m:T.m,d:T.d};render()}}});
 (async()=>{
   try{const m=await idb.get('meta','app');if(m)meta={...meta,...m};startYear=meta.startYear||T.y;
-    for(const [k,v] of await idb.all('entries'))entries.set(k,{text:String(v.text||''),files:v.files||[],updatedAt:v.updatedAt||0,prompt:String(v.prompt||''),ps:v.ps||null,bg:String(v.bg||'')})}
+    for(const [k,v] of await idb.all('entries'))entries.set(k,{text:String(v.text||''),files:v.files||[],updatedAt:v.updatedAt||0,prompt:String(v.prompt||''),ps:v.ps||null,bg:String(v.bg||''),bgo:v.bgo??null,bgc:String(v.bgc||'')})}
   catch(err){toast('이 브라우저에서는 저장소를 열 수 없어요. 개인정보 보호 모드인지 확인해 주세요.')}
   ready=true;route();
 })();
