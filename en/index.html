@@ -97,7 +97,6 @@ textarea::placeholder{color:var(--mute);opacity:.75}
 .s-s{--qs:14px}.s-m{--qs:17px}.s-l{--qs:22px}
 .f-sans{font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;--fm:1}.f-serif{font-family:"Lora",Georgia,serif;--fm:1}.f-hand{font-family:"Caveat",cursive;--fm:1.3}.f-cute{font-family:"Patrick Hand",cursive;--fm:1.12}.f-bold{font-family:"Archivo Black",sans-serif;--fm:.94}
 .qt.b-none{background:none}.qt:not(.b-none){padding:3px 10px;border-radius:10px;-webkit-box-decoration-break:clone;box-decoration-break:clone;flex:0 1 auto}
-.b-yellow{background:#fff1b8;color:#4a3b00}.b-pink{background:#ffe0e6;color:#5a1a2a}.b-sky{background:#dcefff;color:#123a5a}.b-lilac{background:#ece3fb;color:#33205a}.b-mint{background:#dcf3e6;color:#13432c}.b-ink{background:#26335e;color:#fff}
 .card.bgd{overflow:hidden;isolation:isolate;color:var(--ink)}
 .bgl{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center;pointer-events:none;transition:opacity .15s}
 .card.bgd>:not(.bgl){position:relative;z-index:1}.card.bgd::before{z-index:2}
@@ -115,7 +114,15 @@ label.btn{position:relative;overflow:hidden}label.btn input{position:absolute;in
 .bgpv>:not(.bgl){position:relative;z-index:1}
 .ink-d .btn:not(.red),.ink-d .add{background:rgba(255,255,255,.82);color:#10141f;border-color:rgba(16,20,31,.25)}
 .ink-l .btn:not(.red),.ink-l .add{background:rgba(16,20,31,.6);color:#fff;border-color:rgba(255,255,255,.4)}
-.wmf{display:flex;gap:8px}.wmf .srch{flex:1;min-width:0}
+.chips2.topics{flex-wrap:nowrap;overflow-x:auto;margin:10px -18px 0;padding:0 18px 4px;scrollbar-width:none}.chips2.topics .chip{flex:none}.chips2.src{margin-bottom:10px}
+.wres{margin-top:10px}.btn.wide{width:100%;margin-top:12px}.wt img{background:var(--chip)}
+.s-xs{--qs:12px}.s-xl{--qs:28px}
+.pvs{position:sticky;top:-18px;z-index:3;margin:12px 0 4px;box-shadow:0 6px 14px -8px rgba(0,0,0,.35)}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-height:228px;overflow:auto;padding:2px;border-radius:12px}.fgrid .chip{font-size:calc(15px*var(--fm,1));justify-content:center;text-align:center;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;line-height:40px}
+.sl2{font-size:12px;color:var(--mute);margin:10px 0 6px}
+.sw.hs{width:auto;min-width:58px;height:42px;border-radius:10px;padding:0 10px;border:1px solid var(--rule);font-size:16px}
+.sw.tc{background:var(--paper);color:var(--ink);font-size:17px;width:40px;height:40px}.sw.tc.c-white{background:#555}
+[hidden]{display:none!important}.wmf{display:flex;gap:8px}.wmf .srch{flex:1;min-width:0}
 .sheetd{width:min(96vw,520px);max-height:88vh;overflow:auto}.sh{padding:18px}.sh h3{font:700 20px/1.2 var(--serif);margin:0 0 10px}
 .sl{font-size:13px;color:var(--mute);margin:16px 0 6px;font-weight:600}
 .chips2{display:flex;flex-wrap:wrap;gap:6px}.chip{min-height:42px;border-radius:21px;border:1px solid var(--rule);background:var(--sheet);padding:0 14px;font-size:15px;max-width:100%;text-align:left}
@@ -521,11 +528,49 @@ async function restore(file){
   }catch(err){say('This isn’t a Five Years backup, or it can’t be read.')}
 }
 
-const TX={"fonts": [{"id": "sans", "n": "Default"}, {"id": "serif", "n": "Serif"}, {"id": "hand", "n": "Handwriting"}, {"id": "cute", "n": "Playful"}, {"id": "bold", "n": "Bold"}], "editQ": "Tap to style this prompt", "clearQ": "Remove question", "ownTitle": "Write your own prompt", "editTitle": "Style this prompt", "ownPh": "What would you like to ask yourself today?", "mine": "Your prompts", "font": "Font", "size": "Size", "sizes": ["Small", "Medium", "Large"], "bgc": "Highlight", "bgs": ["None", "Yellow", "Pink", "Sky", "Lavender", "Mint", "Navy"], "sw": "Aa", "preview": "Preview", "save": "Save", "cancel": "Cancel", "empty": "Write a question first", "bgTitle": "Choose a diary background", "bgHow": "Suggestions come from the words in your entry and prompt, the season, the weekday and special days.", "rec": "Suggested for this entry", "all": "All pictures", "myPhotos": "From your photos", "noBg": "Remove background", "close": "Close", "bgRec": "Suggested", "bgPick": "Background", "bgChange": "Change background", "th": {"blossom": "Blossom", "garden": "Garden", "sea": "Summer sea", "sunny": "Sunny day", "rain": "Rainy day", "autumn": "Autumn leaves", "snow": "Winter snow", "night": "Starry night", "coffee": "Coffee break", "love": "Love & family", "party": "Celebration", "sunrise": "Sunrise", "notebook": "Notebook", "picnic": "Picnic", "travel": "Journey", "calm": "Calm", "rainbow": "Rainbow", "fireworks": "Fireworks", "city": "City night", "lake": "Lake", "clouds": "Clouds", "watermelon": "Watermelon", "paws": "Paw prints", "music": "Music", "books": "Bookshelf", "plaid": "Plaid", "dots": "Polka dots", "seigaiha": "Waves", "stars": "Star stickers", "forest": "Forest", "tulips": "Tulips", "candle": "Candlelight"}, "pvSample": "Your entry will look like this.", "opacity": "Picture strength", "inkNote": "Text colour and outline adjust automatically to the picture’s brightness, so your words stay easy to read.", "fromAlbum": "Choose from photos", "fromWeb": "Find online", "webTitle": "Free-to-use photos (Wikimedia Commons)", "webPh": "e.g. snow, ocean, flowers", "search": "Search", "webNote": "The photo you choose is saved on this device, so it also shows offline.", "needNet": "Searching needs an internet connection.", "searching": "Searching…", "noResult": "No photos found. Try another word.", "webPick": "Tap a photo to use it. Its credit appears under the entry.", "webFail": "Couldn’t fetch the photo. Please try again shortly.", "downloading": "Downloading the photo…", "webDone": "Background set.", "done": "Done", "notImage": "Only image files can be backgrounds", "full": "Your phone is out of storage", "saveFail": "Couldn’t save the background"};
+const TX={"fonts": [{"id": "sans", "n": "Default"}, {"id": "serif", "n": "Serif"}, {"id": "hand", "n": "Handwriting"}, {"id": "cute", "n": "Playful"}, {"id": "bold", "n": "Bold"}], "editQ": "Tap to style this prompt", "clearQ": "Remove question", "ownTitle": "Write your own prompt", "editTitle": "Style this prompt", "ownPh": "What would you like to ask yourself today?", "mine": "Your prompts", "font": "Font", "size": "Size", "sizes": ["Tiny", "Small", "Medium", "Large", "Huge"], "bgc": "Title style", "bgs": ["None", "Yellow", "Pink", "Sky", "Lavender", "Mint", "Navy"], "sw": "Aa", "preview": "Preview", "save": "Save", "cancel": "Cancel", "empty": "Write a question first", "bgTitle": "Choose a diary background", "bgHow": "Suggestions come from the words in your entry and prompt, the season, the weekday and special days.", "rec": "Suggested for this entry", "all": "All pictures", "myPhotos": "From your photos", "noBg": "Remove background", "close": "Close", "bgRec": "Suggested", "bgPick": "Background", "bgChange": "Change background", "th": {"blossom": "Blossom", "garden": "Garden", "sea": "Summer sea", "sunny": "Sunny day", "rain": "Rainy day", "autumn": "Autumn leaves", "snow": "Winter snow", "night": "Starry night", "coffee": "Coffee break", "love": "Love & family", "party": "Celebration", "sunrise": "Sunrise", "notebook": "Notebook", "picnic": "Picnic", "travel": "Journey", "calm": "Calm", "rainbow": "Rainbow", "fireworks": "Fireworks", "city": "City night", "lake": "Lake", "clouds": "Clouds", "watermelon": "Watermelon", "paws": "Paw prints", "music": "Music", "books": "Bookshelf", "plaid": "Plaid", "dots": "Polka dots", "seigaiha": "Waves", "stars": "Star stickers", "forest": "Forest", "tulips": "Tulips", "candle": "Candlelight"}, "pvSample": "Your entry will look like this.", "opacity": "Picture strength", "inkNote": "Text colour and outline adjust automatically to the picture’s brightness, so your words stay easy to read.", "fromAlbum": "Choose from photos", "fromWeb": "Find online", "webTitle": "Find a background online", "webPh": "e.g. ocean, sunset, cherry blossom", "search": "Search", "webNote": "Searches free-to-use photos and art from Openverse, Wikimedia Commons and the Art Institute of Chicago together.", "needNet": "Searching needs an internet connection.", "searching": "Searching…", "noResult": "No photos found. Try another word.", "webPick": "{n} found. Tap one to use it; its credit appears under the entry.", "webFail": "Couldn’t fetch the photo. Please try again shortly.", "downloading": "Downloading the photo…", "webDone": "Background set.", "done": "Done", "notImage": "Only image files can be backgrounds", "full": "Your phone is out of storage", "saveFail": "Couldn’t save the background", "srcAll": "All", "srcOv": "Photos & art (Openverse)", "srcWm": "Wikimedia", "srcAi": "Old masters (Art Institute)", "more": "Show more results", "topics": [["Sky", "sky"], ["Sea", "sea"], ["Sunset", "sunset"], ["Beach", "beach"], ["Flowers", "flowers"], ["Cherry blossom", "cherry blossom"], ["Sunflower", "sunflower"], ["Forest", "forest"], ["Mountains", "mountains"], ["Lake", "lake"], ["Waterfall", "waterfall"], ["Meadow", "meadow"], ["Snow", "snow"], ["Rain", "rain"], ["Clouds", "clouds"], ["Fog", "fog"], ["Night sky", "night sky"], ["Milky way", "milky way"], ["Moon", "moon"], ["City", "city"], ["City night", "city night"], ["Alley", "alley"], ["Cafe", "cafe"], ["Coffee", "coffee"], ["Books", "books"], ["Cat", "cat"], ["Puppy", "puppy"], ["Butterfly", "butterfly"], ["Watercolor", "watercolor"], ["Pastel", "pastel"], ["Pattern", "pattern"], ["Paper texture", "paper texture"], ["Vintage", "vintage"], ["Painting", "painting"], ["Abstract", "abstract"], ["Lighthouse", "lighthouse"]], "fontsX": [{"id": "playfair", "n": "Playfair", "fam": "Playfair Display", "g": "Playfair+Display:wght@400;700", "m": 1, "fb": "serif"}, {"id": "merri", "n": "Merriweather", "fam": "Merriweather", "g": "Merriweather:wght@400;700", "m": 0.95, "fb": "serif"}, {"id": "corm", "n": "Cormorant", "fam": "Cormorant Garamond", "g": "Cormorant+Garamond:wght@500;700", "m": 1.12, "fb": "serif"}, {"id": "cinzel", "n": "Cinzel", "fam": "Cinzel", "g": "Cinzel:wght@500;700", "m": 0.95, "fb": "serif"}, {"id": "abril", "n": "Abril Fatface", "fam": "Abril Fatface", "g": "Abril+Fatface", "m": 1, "fb": "serif"}, {"id": "dmserif", "n": "DM Serif", "fam": "DM Serif Display", "g": "DM+Serif+Display", "m": 1, "fb": "serif"}, {"id": "dancing", "n": "Dancing Script", "fam": "Dancing Script", "g": "Dancing+Script:wght@500;700", "m": 1.15, "fb": "cursive"}, {"id": "pacifico", "n": "Pacifico", "fam": "Pacifico", "g": "Pacifico", "m": 0.95, "fb": "cursive"}, {"id": "vibes", "n": "Great Vibes", "fam": "Great Vibes", "g": "Great+Vibes", "m": 1.35, "fb": "cursive"}, {"id": "satisfy", "n": "Satisfy", "fam": "Satisfy", "g": "Satisfy", "m": 1.15, "fb": "cursive"}, {"id": "sacra", "n": "Sacramento", "fam": "Sacramento", "g": "Sacramento", "m": 1.45, "fb": "cursive"}, {"id": "homemade", "n": "Homemade Apple", "fam": "Homemade Apple", "g": "Homemade+Apple", "m": 0.9, "fb": "cursive"}, {"id": "shadows", "n": "Shadows Into Light", "fam": "Shadows Into Light", "g": "Shadows+Into+Light", "m": 1.15, "fb": "cursive"}, {"id": "indie", "n": "Indie Flower", "fam": "Indie Flower", "g": "Indie+Flower", "m": 1.1, "fb": "cursive"}, {"id": "gloria", "n": "Gloria Hallelujah", "fam": "Gloria Hallelujah", "g": "Gloria+Hallelujah", "m": 1, "fb": "cursive"}, {"id": "kalam", "n": "Kalam", "fam": "Kalam", "g": "Kalam:wght@400;700", "m": 1.05, "fb": "cursive"}, {"id": "amatic", "n": "Amatic SC", "fam": "Amatic SC", "g": "Amatic+SC:wght@700", "m": 1.35, "fb": "cursive"}, {"id": "marker", "n": "Permanent Marker", "fam": "Permanent Marker", "g": "Permanent+Marker", "m": 1, "fb": "cursive"}, {"id": "lobster", "n": "Lobster", "fam": "Lobster", "g": "Lobster", "m": 1.05, "fb": "cursive"}, {"id": "righteous", "n": "Righteous", "fam": "Righteous", "g": "Righteous", "m": 1, "fb": "sans-serif"}, {"id": "bebas", "n": "Bebas Neue", "fam": "Bebas Neue", "g": "Bebas+Neue", "m": 1.2, "fb": "sans-serif"}, {"id": "fredoka", "n": "Fredoka", "fam": "Fredoka", "g": "Fredoka:wght@500;600", "m": 1, "fb": "sans-serif"}, {"id": "comfortaa", "n": "Comfortaa", "fam": "Comfortaa", "g": "Comfortaa:wght@600", "m": 1, "fb": "sans-serif"}, {"id": "josefin", "n": "Josefin Sans", "fam": "Josefin Sans", "g": "Josefin+Sans:wght@600", "m": 1, "fb": "sans-serif"}, {"id": "quick", "n": "Quicksand", "fam": "Quicksand", "g": "Quicksand:wght@600", "m": 1, "fb": "sans-serif"}, {"id": "elite", "n": "Typewriter", "fam": "Special Elite", "g": "Special+Elite", "m": 1, "fb": "monospace"}, {"id": "courier", "n": "Courier Prime", "fam": "Courier Prime", "g": "Courier+Prime:wght@400;700", "m": 1, "fb": "monospace"}, {"id": "pixel", "n": "Pixel", "fam": "Press Start 2P", "g": "Press+Start+2P", "m": 0.7, "fb": "monospace"}, {"id": "bungee", "n": "Bungee", "fam": "Bungee", "g": "Bungee", "m": 0.9, "fb": "sans-serif"}], "tcol": "Text colour", "cols": {"auto": "Auto", "black": "Black", "white": "White", "navy": "Navy", "red": "Red", "coral": "Coral", "orange": "Orange", "gold": "Gold", "green": "Green", "teal": "Teal", "blue": "Blue", "purple": "Purple", "pink": "Pink", "brown": "Brown", "gray": "Grey"}, "hl": {"yellow": "Yellow", "lemon": "Lemon", "peach": "Peach", "coral": "Coral", "pink": "Pink", "rose": "Rose", "lilac": "Lilac", "sky": "Sky", "mint": "Mint", "sage": "Sage", "sand": "Sand", "gray": "Grey", "red": "Red", "orange": "Orange", "forest": "Forest", "teal": "Teal", "ink": "Navy", "purple": "Purple", "brown": "Brown", "black": "Black", "sunset": "Sunset", "peachy": "Peachy", "ocean": "Ocean", "aurora": "Aurora", "lavender": "Lavender sky", "spring": "Spring", "mango": "Mango", "rosegold": "Rose gold", "rainbow": "Rainbow", "dusk": "Dusk", "night": "Night", "berry": "Berry", "fire": "Fire", "forestg": "Forest path", "mkyellow": "Yellow highlighter", "mkpink": "Pink highlighter", "mkgreen": "Green highlighter", "mkblue": "Blue highlighter", "mkorange": "Orange highlighter", "mkpurple": "Purple highlighter", "fullmark": "Full highlighter", "wavy": "Wavy underline", "dline": "Double underline", "dotline": "Dotted underline", "dots": "Polka dots", "stripes": "Stripes", "gingham": "Gingham", "grid": "Graph paper", "lined": "Lined paper", "kraft": "Kraft paper", "linen": "Linen", "washi": "Washi tape", "hearts": "Hearts", "stars": "Starry night", "box": "Box", "dashed": "Dashed box", "double": "Double border", "sticker": "Sticker", "pop": "Pop sticker", "pill": "Pill", "ribbon": "Ribbon", "tag": "Tag", "stamp": "Stamp", "neon": "Neon", "chalk": "Chalkboard", "glass": "Glass", "polaroid": "Polaroid", "bubble": "Speech bubble", "shadow": "Shadow text"}, "hlCats": {"solid": "Solid", "grad": "Gradient", "marker": "Highlighter & underline", "pattern": "Patterns & paper", "style": "Stickers & borders"}};
 /* ---------- 실마리 꾸미기 · 일기 배경 (decorate prompts · diary backgrounds) ---------- */
-const QF=TX.fonts,QS=['s','m','l'],QB=['none','yellow','pink','sky','lilac','mint','ink'];
-const okPS=p=>({f:QF.some(x=>x.id===p?.f)?p.f:'sans',s:QS.includes(p?.s)?p.s:'m',b:QB.includes(p?.b)?p.b:'none'});
-const psCls=p=>{const o=okPS(p);return `qt f-${o.f} s-${o.s} b-${o.b}`};
+/* 글꼴: 기본 5가지 + 구글 무료 글꼴. 쓰는 글꼴만 그때 내려받고, 한 번 받으면 오프라인에서도 보입니다 */
+const QF=[...TX.fonts,...TX.fontsX],QS=['xs','s','m','l','xl'];
+/* 제목 배경: 단색·그라데이션·형광펜·무늬·꾸밈 */
+const HL={
+ solid:{yellow:'background:#fff1b8;color:#4a3b00',lemon:'background:#fbf7a6;color:#4a4300',peach:'background:#ffe3cc;color:#5a2e0e',coral:'background:#ffb3a7;color:#4a1610',pink:'background:#ffe0e6;color:#5a1a2a',rose:'background:#f7c6d9;color:#561632',lilac:'background:#ece3fb;color:#33205a',sky:'background:#dcefff;color:#123a5a',mint:'background:#dcf3e6;color:#13432c',sage:'background:#dfe8d3;color:#2c3a1f',sand:'background:#efe3cf;color:#4a3720',gray:'background:#e6e7ec;color:#262a33',
+   red:'background:#d9434b;color:#fff',orange:'background:#ef7d32;color:#fff',forest:'background:#2f6b4f;color:#fff',teal:'background:#1f7a80;color:#fff',ink:'background:#26335e;color:#fff',purple:'background:#6b4fbf;color:#fff',brown:'background:#6d4c3a;color:#fff',black:'background:#1d1d1f;color:#fff'},
+ grad:{sunset:'background:linear-gradient(90deg,#ffd29d,#ff9a9e);color:#4a1a1a',peachy:'background:linear-gradient(90deg,#ffecd2,#fcb69f);color:#4a2412',ocean:'background:linear-gradient(90deg,#a1c4fd,#c2e9fb);color:#0f2f52',aurora:'background:linear-gradient(90deg,#a8edea,#fed6e3);color:#2a2a40',lavender:'background:linear-gradient(90deg,#e0c3fc,#8ec5fc);color:#251a4a',spring:'background:linear-gradient(90deg,#d4fc79,#96e6a1);color:#163b16',mango:'background:linear-gradient(90deg,#f6d365,#fda085);color:#4a2400',rosegold:'background:linear-gradient(90deg,#f5d0c5,#d8a7b1);color:#4a1f2a',rainbow:'background:linear-gradient(90deg,#ffadad,#ffd6a5,#fdffb6,#caffbf,#9bf6ff,#a0c4ff,#bdb2ff);color:#2a2a3a',
+   dusk:'background:linear-gradient(90deg,#5f2c82,#49a09d);color:#fff',night:'background:linear-gradient(90deg,#141e30,#243b55);color:#fff',berry:'background:linear-gradient(90deg,#8e2de2,#f857a6);color:#fff',fire:'background:linear-gradient(90deg,#f12711,#f5af19);color:#fff',forestg:'background:linear-gradient(90deg,#134e5e,#71b280);color:#fff'},
+ marker:{mkyellow:'background:linear-gradient(transparent 52%,#ffe95c 52%,#ffe95c 92%,transparent 92%)',mkpink:'background:linear-gradient(transparent 52%,#ffa3cd 52%,#ffa3cd 92%,transparent 92%)',mkgreen:'background:linear-gradient(transparent 52%,#a6f29a 52%,#a6f29a 92%,transparent 92%)',mkblue:'background:linear-gradient(transparent 52%,#9fd3ff 52%,#9fd3ff 92%,transparent 92%)',mkorange:'background:linear-gradient(transparent 52%,#ffc078 52%,#ffc078 92%,transparent 92%)',mkpurple:'background:linear-gradient(transparent 52%,#d0b5ff 52%,#d0b5ff 92%,transparent 92%)',
+   fullmark:'background:linear-gradient(100deg,rgba(255,233,92,.15),rgba(255,233,92,.9) 6%,rgba(255,233,92,.75) 94%,rgba(255,233,92,.2));color:#3a3000;border-radius:3px',
+   wavy:'background:none;text-decoration:underline wavy #ff6b4a 2px;text-underline-offset:5px',dline:'background:none;text-decoration:underline double #2f8fce 2px;text-underline-offset:4px',dotline:'background:none;text-decoration:underline dotted #8e5bd6 3px;text-underline-offset:5px'},
+ pattern:{dots:'background:radial-gradient(#f2a65a 1.6px,transparent 1.8px) 0 0/10px 10px;background-color:#fff7e8;color:#4a2a00',stripes:'background:repeating-linear-gradient(135deg,#ffe0e6 0 8px,#fff 8px 16px);color:#5a1a2a',gingham:'background:linear-gradient(90deg,rgba(91,140,230,.28) 50%,transparent 50%) 0 0/14px 14px,linear-gradient(rgba(91,140,230,.28) 50%,transparent 50%) 0 0/14px 14px;background-color:#fff;color:#132a55',
+   grid:'background:linear-gradient(rgba(60,120,200,.18) 1px,transparent 1px) 0 0/100% 9px,linear-gradient(90deg,rgba(60,120,200,.18) 1px,transparent 1px) 0 0/9px 100%;background-color:#fbfbf6;color:#1d2a40',lined:'background:repeating-linear-gradient(transparent 0 11px,rgba(200,80,80,.25) 11px 12px);background-color:#fffdf5;color:#3a2a1a',
+   kraft:'background:repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 2px,transparent 2px 5px);background-color:#d6b48a;color:#3b2610',linen:'background:repeating-linear-gradient(0deg,rgba(0,0,0,.035) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.035) 0 1px,transparent 1px 3px);background-color:#f2ece1;color:#3a3328',
+   washi:'background:repeating-linear-gradient(90deg,rgba(255,173,173,.75) 0 10px,rgba(255,236,170,.75) 10px 20px,rgba(170,220,255,.75) 20px 30px);color:#3a2a2a;border-radius:2px;clip-path:polygon(0 8%,3% 0,6% 10%,9% 0,100% 0,97% 50%,100% 100%,0 100%,3% 50%)',
+   hearts:'background:radial-gradient(circle at 30% 40%,#ffb3c6 2px,transparent 2.5px) 0 0/14px 14px;background-color:#ffeef2;color:#5a1a2a',stars:'background:radial-gradient(#ffe58a 1.2px,transparent 1.5px) 0 0/12px 12px,radial-gradient(#fff 0.8px,transparent 1px) 6px 6px/12px 12px;background-color:#1f2a4d;color:#fff'},
+ style:{box:'background:none;border:2px solid currentColor;border-radius:8px',dashed:'background:none;border:2px dashed currentColor;border-radius:8px',double:'background:none;border:4px double currentColor;border-radius:4px',
+   sticker:'background:#fff;color:#1d2433;border-radius:14px;box-shadow:0 2px 0 rgba(0,0,0,.08),0 4px 12px rgba(0,0,0,.18)',pop:'background:#ffe95c;color:#111;border:2px solid #111;border-radius:6px;box-shadow:3px 3px 0 #111',
+   pill:'background:#26335e;color:#fff;border-radius:999px!important',ribbon:'background:#e05a8a;color:#fff;border-radius:0!important;padding-right:20px!important;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 50%,100% 100%,0 100%)',
+   tag:'background:#f2b134;color:#3a2600;border-radius:0 8px 8px 0!important;padding-left:18px!important;clip-path:polygon(10px 0,100% 0,100% 100%,10px 100%,0 50%)',
+   stamp:'background:none;color:#c8323a;border:3px solid #c8323a;border-radius:6px;transform:rotate(-2deg);letter-spacing:.04em;font-weight:700',
+   neon:'background:#120f24;color:#fff;text-shadow:0 0 4px #ff4fd8,0 0 10px #ff4fd8,0 0 18px #ff4fd8!important;border-radius:10px',chalk:'background:#2f4a3a;color:#f4f4ee;text-shadow:0 0 1px rgba(255,255,255,.6)!important;border:3px solid #8a6a4a;border-radius:4px',
+   glass:'background:rgba(255,255,255,.45);color:#1d2433;border:1px solid rgba(255,255,255,.7);border-radius:12px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)',
+   polaroid:'background:#fff;color:#2a2a2a;border-radius:2px!important;padding:6px 12px 12px!important;box-shadow:0 3px 10px rgba(0,0,0,.2)',
+   bubble:'background:#fff;color:#1d2433;border:2px solid #1d2433;border-radius:16px;position:relative',shadow:'background:none;text-shadow:2px 2px 0 #ffb3a7,4px 4px 0 rgba(0,0,0,.12)!important'}};
+const QB=['none',...Object.values(HL).flatMap(o=>Object.keys(o))];
+/* 글자 색 */
+const QC={auto:'',black:'#1d1d1f',white:'#ffffff',navy:'#26335e',red:'#d9434b',coral:'#ff6b4a',orange:'#ef7d32',gold:'#b8860b',green:'#2f7a4f',teal:'#1f7a80',blue:'#2f6fce',purple:'#6b4fbf',pink:'#e05a8a',brown:'#6d4c3a',gray:'#6b7280'};
+const okPS=p=>({f:QF.some(x=>x.id===p?.f)?p.f:'sans',s:QS.includes(p?.s)?p.s:'m',b:QB.includes(p?.b)?p.b:'none',c:p?.c in QC?p.c:'auto'});
+const psCls=p=>{const o=okPS(p);useFont(o.f);return `qt f-${o.f} s-${o.s} b-${o.b} c-${o.c}`};
+(()=>{let css='';
+  for(const f of TX.fontsX)css+=`.f-${f.id}{font-family:"${f.fam}",${f.fb||'sans-serif'};--fm:${f.m||1}}`;
+  for(const o of Object.values(HL))for(const [id,v] of Object.entries(o))css+=`.b-${id}{${v}}`;
+  for(const [id,v] of Object.entries(QC))if(v)css+=`.qt.c-${id},.sw.c-${id}{color:${v}!important}`;
+  const st=document.createElement('style');st.textContent=css;document.head.append(st)})();
+const fontsOn=new Set;
+function gLink(href){const l=document.createElement('link');l.rel='stylesheet';l.href=href;document.head.append(l)}
+function useFont(id){if(fontsOn.has(id))return;const f=TX.fontsX.find(x=>x.id===id);if(!f)return;fontsOn.add(id);gLink(`https://fonts.googleapis.com/css2?family=${f.g}&display=swap`)}
+let fontsPreviewed=false;
+function previewFonts(){if(fontsPreviewed)return;fontsPreviewed=true;const txt=[...new Set(TX.fontsX.map(f=>f.n).join('')+TX.sw+'Q.')].join('');
+  gLink(`https://fonts.googleapis.com/css2?${TX.fontsX.map(f=>'family='+f.g).join('&')}&text=${encodeURIComponent(txt)}&display=swap`)}
 function qLine(k){const e=entries.get(k);if(!e?.prompt)return '';
   return `<div class="q"><b>Q.</b><button class="${psCls(e.ps)}" data-qedit="${k}" title="${TX.editQ}">${esc(e.prompt)}</button><button class="qx" data-clue-clear="${k}" aria-label="${TX.clearQ}">×</button></div>`}
 
@@ -669,27 +714,34 @@ function cardFoot(k){
 function updFoot(k){const c=document.querySelector(`.card[data-k="${k}"]`);if(!c)return;c.querySelectorAll(':scope>.cf,:scope>.credit').forEach(x=>x.remove());const h=cardFoot(k);if(h)c.insertAdjacentHTML('beforeend',h)}
 
 /* 공용 아래 시트: 실마리 편집기와 배경 고르기 */
-const sheet=$('#sheet'),shc=$('#shc');let ed=null,wm=[];
-function openQ(k,text,ps,custom){ed={k,text:text||'',ps:okPS(ps),custom};const o=ed.ps;
+const sheet=$('#sheet'),shc=$('#shc');let ed=null;
+function openQ(k,text,ps,custom){ed={k,text:text||'',ps:okPS(ps),custom};const o=ed.ps;previewFonts();
   shc.innerHTML=`<div class="sh"><h3>${custom?TX.ownTitle:TX.editTitle}</h3>
   <textarea id="qtxt" class="qin" maxlength="140" rows="2" placeholder="${TX.ownPh}">${esc(ed.text)}</textarea>
   ${custom&&meta.myPrompts?.length?`<p class="sl">${TX.mine}</p><div class="chips2">${meta.myPrompts.map((p,i)=>`<button class="chip" data-myq="${i}">${esc(p)}</button>`).join('')}</div>`:''}
-  <p class="sl">${TX.font}</p><div class="chips2">${QF.map(f=>`<button class="chip f-${f.id}${o.f===f.id?' on':''}" data-qf="${f.id}">${f.n}</button>`).join('')}</div>
+  <div class="pv pvs"><div class="q"><b>Q.</b><span class="${psCls(o)}" id="qpv">${esc(ed.text||TX.ownPh)}</span></div></div>
+  <p class="sl">${TX.font} ${QF.length}</p><div class="fgrid">${QF.map(f=>`<button class="chip f-${f.id}${o.f===f.id?' on':''}" data-qf="${f.id}">${esc(f.n)}</button>`).join('')}</div>
   <p class="sl">${TX.size}</p><div class="chips2">${QS.map((s,i)=>`<button class="chip${o.s===s?' on':''}" data-qs="${s}">${TX.sizes[i]}</button>`).join('')}</div>
-  <p class="sl">${TX.bgc}</p><div class="chips2">${QB.map((b,i)=>`<button class="sw b-${b}${o.b===b?' on':''}" data-qb="${b}" aria-label="${TX.bgs[i]}" title="${TX.bgs[i]}">${b==='none'?'×':TX.sw}</button>`).join('')}</div>
-  <p class="sl">${TX.preview}</p><div class="pv"><div class="q"><b>Q.</b><span class="${psCls(o)}" id="qpv">${esc(ed.text||TX.ownPh)}</span></div></div>
+  <p class="sl">${TX.tcol}</p><div class="chips2 cols">${Object.keys(QC).map(c=>`<button class="sw tc c-${c}${o.c===c?' on':''}" data-qc="${c}" title="${esc(TX.cols[c]||c)}" aria-label="${esc(TX.cols[c]||c)}">${c==='auto'?'A':TX.sw}</button>`).join('')}</div>
+  <p class="sl">${TX.bgc} ${QB.length-1}</p>
+  <div class="chips2 hlg"><button class="sw b-none${o.b==='none'?' on':''}" data-qb="none" aria-label="${TX.bgs[0]}" title="${TX.bgs[0]}">×</button></div>
+  ${Object.entries(HL).map(([cat,v])=>`<p class="sl2">${TX.hlCats[cat]}</p><div class="chips2 hlg">${Object.keys(v).map(b=>`<button class="sw hs b-${b}${o.b===b?' on':''}" data-qb="${b}" aria-label="${esc(TX.hl[b]||b)}" title="${esc(TX.hl[b]||b)}">${TX.sw}</button>`).join('')}</div>`).join('')}
   <div class="btns"><button class="btn red" data-qsave>${TX.save}</button><button class="btn" data-shx>${TX.cancel}</button></div></div>`;
   sheet.showModal();if(custom)setTimeout(()=>$('#qtxt')?.focus(),50);
 }
 const tile=(k,id,why)=>`<button class="tile${entries.get(k)?.bg===id?' on':''}" data-setbg="${id}" data-th="${id}"><span>${esc(thName(id))}${why?`<small>${esc(why)}</small>`:''}</span></button>`;
-function openBg(k){const e=ent(k),rec=recommend(k).slice(0,3),pics=e.files.filter(f=>kind(f)==='img');ed=null;wm=[];
+function openBg(k){const e=ent(k),rec=recommend(k).slice(0,3),pics=e.files.filter(f=>kind(f)==='img');ed=null;ws.items=[];ws.q='';
   const q=TQ[rec[0]?.t.id]||'';
   shc.innerHTML=`<div class="sh"><h3>${TX.bgTitle}</h3>
   <div class="bgpv" id="bgpv"><p class="pvt">${esc((e.text||'').slice(0,90)||TX.pvSample)}</p></div>
   <div class="opr" ${e.bg?'':'hidden'} id="opr"><label for="bgop">${TX.opacity}</label><input type="range" id="bgop" min="15" max="100" step="5" value="${Math.round(opOf(e)*100)}"><output id="bgopv">${Math.round(opOf(e)*100)}%</output></div>
   <p class="small" style="margin:6px 0 0">${TX.inkNote}</p>
   <div class="btns"><label class="btn red">${TX.fromAlbum}<input type="file" accept="image/*" id="bgfile"></label><button class="btn" data-wmopen>${TX.fromWeb}</button>${e.bg?`<button class="btn" data-setbg="">${TX.noBg}</button>`:''}</div>
-  <div id="wmbox" hidden><p class="sl">${TX.webTitle}</p><form class="wmf" id="wmf"><input class="srch" id="wmq" type="search" value="${esc(q)}" placeholder="${TX.webPh}" aria-label="${TX.webTitle}"><button class="btn">${TX.search}</button></form><p class="small" id="wmmsg">${TX.webNote}</p><div class="tiles" id="wmres"></div></div>
+  <div id="wmbox" hidden><p class="sl">${TX.webTitle}</p>
+  <div class="chips2 src">${[['all',TX.srcAll],['ov',TX.srcOv],['wm',TX.srcWm],['ai',TX.srcAi]].map(([id,n])=>`<button class="chip${ws.src===id?' on':''}" data-wsrc="${id}">${n}</button>`).join('')}</div>
+  <form class="wmf" id="wmf"><input class="srch" id="wmq" type="search" value="${esc(q)}" placeholder="${TX.webPh}" aria-label="${TX.webTitle}"><button class="btn">${TX.search}</button></form>
+  <div class="chips2 topics">${TX.topics.map(([n,v])=>`<button class="chip" data-wtopic="${esc(v)}">${esc(n)}</button>`).join('')}</div>
+  <p class="small" id="wmmsg">${TX.webNote}</p><div class="tiles wres" id="wmres"></div><button class="btn wide" id="wmmore" data-wmore hidden>${TX.more}</button></div>
   ${rec.length?`<p class="sl">${TX.rec}</p><div class="tiles">${rec.map(x=>tile(k,x.t.id,x.why)).join('')}</div>`:''}
   ${pics.length?`<p class="sl">${TX.myPhotos}</p><div class="tiles">${pics.map(f=>`<button class="tile${e.bg==='photo:'+f.id?' on':''}" data-setbg="photo:${esc(f.id)}"><img data-src="${esc(f.id)}" alt=""></button>`).join('')}</div>`:''}
   <p class="sl">${TX.all} ${TH.length}</p><div class="tiles">${TH.map(t=>tile(k,t.id)).join('')}</div>
@@ -710,20 +762,49 @@ async function importBlob(k,blob,credit){
   try{const id=uid();await navigator.storage?.persist?.().catch(()=>{});await idb.put('files',id,{blob,name:'background',type:blob.type||'image/jpeg',size:blob.size,bgOnly:true});await setBg(k,'img:'+id,credit)}
   catch(err){toast(err?.name==='QuotaExceededError'?TX.full:TX.saveFail)}
 }
-/* 위키미디어 공용(자유 이용 사진) 검색: 열쇠 없이 쓰는 공개 API */
-async function wmSearch(q){const box=$('#wmres'),msg=$('#wmmsg');if(!q.trim())return;
-  if(!navigator.onLine){msg.textContent=TX.needNet;return}
-  msg.textContent=TX.searching;box.innerHTML='';
-  try{const u='https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=24&prop=imageinfo&iiprop=url|extmetadata|mime&iiurlwidth=1280&gsrsearch='+encodeURIComponent(q+' filetype:bitmap');
-    const j=await (await fetch(u)).json();const strip=h=>{const d=document.createElement('div');d.innerHTML=String(h||'');return (d.textContent||'').trim()};
-    wm=Object.values(j?.query?.pages||{}).sort((a,b)=>(a.index||0)-(b.index||0)).map(p=>{const ii=p.imageinfo?.[0]||{},md=ii.extmetadata||{};
-      return {th:ii.thumburl||'',mime:ii.mime||'',artist:strip(md.Artist?.value).slice(0,60),lic:strip(md.LicenseShortName?.value)}}).filter(x=>/^https:\/\//.test(x.th)&&/jpeg|png|webp/.test(x.mime));
-    if(!wm.length){msg.textContent=TX.noResult;return}
-    msg.textContent=TX.webPick;
-    box.innerHTML=wm.map((x,i)=>`<button class="tile" data-wm="${i}" aria-label="${esc(x.artist||'')}"><img src="${esc(x.th)}" alt="" loading="lazy" referrerpolicy="no-referrer"></button>`).join('');
-  }catch(_){msg.textContent=TX.webFail}
+/* 인터넷 배경 찾기: 열쇠 없이 쓰는 공개 사진·그림 모음 세 곳을 함께 찾습니다.
+   오픈버스(Openverse: 플리커 등 자유 이용 사진·그림 수억 장), 위키미디어 공용, 시카고 미술관(저작권이 끝난 명화) */
+const KO2EN={'하늘':'sky','바다':'sea','해변':'beach','노을':'sunset','석양':'sunset','일출':'sunrise','해돋이':'sunrise','꽃':'flowers','벚꽃':'cherry blossom','튤립':'tulips','장미':'roses','해바라기':'sunflower','숲':'forest','나무':'trees','산':'mountains','호수':'lake','강':'river','들판':'meadow','초원':'meadow','눈':'snow','겨울':'winter landscape','봄':'spring','여름':'summer','가을':'autumn','단풍':'autumn leaves','낙엽':'fallen leaves','비':'rain','구름':'clouds','별':'stars','밤하늘':'night sky','달':'moon','은하수':'milky way','도시':'city','야경':'city night','거리':'street','골목':'alley','카페':'cafe','커피':'coffee','책':'books','고양이':'cat','강아지':'puppy','개':'dog','새':'birds','나비':'butterfly','수채화':'watercolor','파스텔':'pastel','패턴':'pattern','무늬':'pattern','빈티지':'vintage','종이':'paper texture','질감':'texture','추상':'abstract','명화':'painting','그림':'painting','풍경':'landscape','정원':'garden','공원':'park','여행':'travel','기차':'train','바닷가':'seaside','섬':'island','폭포':'waterfall','사막':'desert','우주':'space','크리스마스':'christmas','생일':'birthday','케이크':'cake','과일':'fruit','아이':'children','가족':'family','사랑':'love','하트':'heart','촛불':'candle','불꽃놀이':'fireworks','무지개':'rainbow','안개':'fog','새벽':'dawn','아침':'morning','저녁':'evening','바람':'wind','파도':'waves','등대':'lighthouse','한옥':'hanok','서울':'seoul','제주':'jeju','부산':'busan','한국':'korea','일본':'japan','파리':'paris'};
+const toEn=q=>q.trim().split(/\s+/).map(w=>KO2EN[w]||KO2EN[w.replace(/(이|가|을|를|은|는|의|에|과|와)$/,'')]||w).join(' ');
+const strip=h=>{const d=document.createElement('div');d.innerHTML=String(h||'');return (d.textContent||'').replace(/\s+/g,' ').trim()};
+const SRC={
+  ov:{n:'Openverse',async get(q,pg){const j=await (await fetch(`https://api.openverse.org/v1/images/?q=${encodeURIComponent(q)}&page=${pg}&page_size=20&mature=false`)).json();
+      const L=r=>r.license==='pdm'?'Public Domain':r.license==='cc0'?'CC0':'CC '+String(r.license||'').toUpperCase()+(r.license_version?' '+r.license_version:'');
+      return {more:pg<(j.page_count||0),items:(j.results||[]).filter(r=>r.thumbnail).map(r=>({th:r.thumbnail,dl:[r.url,r.thumbnail+'?full_size=true',r.thumbnail],w:r.width,h:r.height,
+        credit:[String(r.creator||'').slice(0,60),L(r),(r.source||r.provider||'')+' · Openverse'].filter(Boolean).join(' · ')}))}}},
+  wm:{n:'Wikimedia',async get(q,pg){const j=await (await fetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=24&gsroffset='+(pg-1)*24+'&prop=imageinfo&iiprop=url|extmetadata|mime|size&iiurlwidth=1280&gsrsearch='+encodeURIComponent(q+' filetype:bitmap'))).json();
+      return {more:!!j.continue,items:Object.values(j?.query?.pages||{}).sort((a,b)=>(a.index||0)-(b.index||0)).map(p=>{const ii=p.imageinfo?.[0]||{},md=ii.extmetadata||{};
+        return {th:(ii.thumburl||'').replace(/\/1280px-/,'/480px-'),dl:[ii.thumburl],mime:ii.mime||'',w:ii.width,h:ii.height,credit:[strip(md.Artist?.value).slice(0,60),strip(md.LicenseShortName?.value),'Wikimedia Commons'].filter(Boolean).join(' · ')}})
+        .filter(x=>/^https:\/\//.test(x.dl[0]||'')&&/jpeg|png|webp/.test(x.mime))}}},
+  ai:{n:'Art Institute of Chicago',async get(q,pg){const j=await (await fetch(`https://api.artic.edu/api/v1/artworks/search?q=${encodeURIComponent(q)}&page=${pg}&limit=20&fields=id,title,image_id,artist_title&query[term][is_public_domain]=true`)).json();
+      const base=j?.config?.iiif_url||'https://www.artic.edu/iiif/2';
+      return {more:(j?.pagination?.current_page||pg)<(j?.pagination?.total_pages||0),items:(j.data||[]).filter(a=>a.image_id).map(a=>({th:`${base}/${a.image_id}/full/400,/0/default.jpg`,dl:[`${base}/${a.image_id}/full/1200,/0/default.jpg`,`${base}/${a.image_id}/full/843,/0/default.jpg`],
+        credit:[String(a.title||'').slice(0,50),a.artist_title,'Public Domain · Art Institute of Chicago'].filter(Boolean).join(' · ')}))}}},
+};
+let ws={q:'',src:'all',pg:0,items:[],more:{},busy:false};
+const srcList=()=>ws.src==='all'?Object.keys(SRC):[ws.src];
+async function webSearch(q,next){const box=$('#wmres'),msg=$('#wmmsg'),mb=$('#wmmore');if(!box)return;
+  if(!next){q=(q||'').trim();if(!q)return;ws={q,src:ws.src,pg:0,items:[],more:{},busy:false};box.innerHTML='';for(const s of srcList())ws.more[s]=true}
+  if(ws.busy)return;if(!navigator.onLine){msg.textContent=TX.needNet;return}
+  ws.busy=true;ws.pg++;msg.textContent=TX.searching;mb.hidden=true;
+  const qq=toEn(ws.q),my=ws;
+  const res=await Promise.allSettled(srcList().filter(s=>ws.more[s]).map(s=>SRC[s].get(qq,ws.pg).then(r=>({s,...r}))));
+  if(my!==ws)return;ws.busy=false;
+  const got=res.filter(r=>r.status==='fulfilled').map(r=>r.value);
+  for(const s of srcList())if(!got.some(g=>g.s===s))ws.more[s]=false;
+  for(const g of got)ws.more[g.s]=g.more&&g.items.length>0;
+  /* 여러 곳의 결과를 번갈아 섞어서 보여 줍니다 */
+  const add=[],L=Math.max(0,...got.map(g=>g.items.length));for(let i=0;i<L;i++)for(const g of got)if(g.items[i])add.push(g.items[i]);
+  const start=ws.items.length;ws.items.push(...add);
+  box.insertAdjacentHTML('beforeend',add.map((x,i)=>`<button class="tile wt" data-wm="${start+i}" title="${esc(x.credit)}"><img src="${esc(x.th)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></button>`).join(''));
+  const anyMore=Object.values(ws.more).some(Boolean);mb.hidden=!anyMore;
+  msg.textContent=!ws.items.length?(got.length?TX.noResult:TX.webFail):TX.webPick.replace('{n}',ws.items.length);
 }
-shc.addEventListener('submit',e=>{if(e.target.id==='wmf'){e.preventDefault();wmSearch($('#wmq').value)}});
+async function pickWeb(i){const x=ws.items[i],msg=$('#wmmsg');if(!x)return;msg.textContent=TX.downloading;
+  for(const u of x.dl.filter(Boolean)){try{const r=await fetch(u,{referrerPolicy:'no-referrer'});if(!r.ok)continue;const bl=await r.blob();if(!/^image\//.test(bl.type)||bl.size<200)continue;
+    await importBlob(shc.dataset.k,bl,x.credit);msg.textContent=TX.webDone;shc.querySelectorAll('.wt.on').forEach(t=>t.classList.remove('on'));shc.querySelector(`[data-wm="${i}"]`)?.classList.add('on');return}catch(_){}}
+  msg.textContent=TX.webFail}
+shc.addEventListener('submit',e=>{if(e.target.id==='wmf'){e.preventDefault();webSearch($('#wmq').value)}});
 shc.addEventListener('change',e=>{if(e.target.id==='bgfile'&&e.target.files[0]){importBlob(shc.dataset.k,e.target.files[0],'');e.target.value=''}});
 let opT;
 shc.addEventListener('input',e=>{
@@ -735,13 +816,14 @@ shc.addEventListener('input',e=>{
 shc.addEventListener('click',async e=>{const t=e.target;let b;
   if(t.closest('[data-shx]'))return sheet.close();
   if(b=t.closest('[data-setbg]'))return setBg(shc.dataset.k,b.dataset.setbg,'');
-  if(t.closest('[data-wmopen]')){const w=$('#wmbox');w.hidden=false;w.scrollIntoView({block:'start',behavior:'smooth'});if($('#wmq').value&&!wm.length)wmSearch($('#wmq').value);return}
-  if(b=t.closest('[data-wm]')){const x=wm[+b.dataset.wm];if(!x)return;const msg=$('#wmmsg');msg.textContent=TX.downloading;
-    try{const r=await fetch(x.th);if(!r.ok)throw 0;await importBlob(shc.dataset.k,await r.blob(),[x.artist,x.lic,'Wikimedia Commons'].filter(Boolean).join(' · '));msg.textContent=TX.webDone}
-    catch(_){msg.textContent=TX.webFail}return}
+  if(t.closest('[data-wmopen]')){const w=$('#wmbox');w.hidden=false;w.scrollIntoView({block:'start',behavior:'smooth'});if($('#wmq').value&&!ws.items.length)webSearch($('#wmq').value);return}
+  if(b=t.closest('[data-wsrc]')){ws.src=b.dataset.wsrc;b.parentElement.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');webSearch($('#wmq').value);return}
+  if(b=t.closest('[data-wtopic]')){$('#wmq').value=b.dataset.wtopic;webSearch(b.dataset.wtopic);return}
+  if(t.closest('[data-wmore]'))return webSearch('',true);
+  if(b=t.closest('[data-wm]'))return pickWeb(+b.dataset.wm);
   if(!ed)return;
-  if(b=t.closest('[data-qf],[data-qs],[data-qb]')){const g=b.parentElement;g.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');
-    if(b.dataset.qf)ed.ps.f=b.dataset.qf;if(b.dataset.qs)ed.ps.s=b.dataset.qs;if(b.dataset.qb)ed.ps.b=b.dataset.qb;$('#qpv').className=psCls(ed.ps);return}
+  if(b=t.closest('[data-qf],[data-qs],[data-qb],[data-qc]')){const a=['qf','qs','qb','qc'].find(x=>b.dataset[x]!==undefined);shc.querySelectorAll(`[data-${a}].on`).forEach(x=>x.classList.remove('on'));b.classList.add('on');
+    ed.ps[{qf:'f',qs:'s',qb:'b',qc:'c'}[a]]=b.dataset[a];$('#qpv').className=psCls(ed.ps);return}
   if(b=t.closest('[data-myq]')){ed.text=meta.myPrompts[+b.dataset.myq]||'';$('#qtxt').value=ed.text;$('#qpv').textContent=ed.text;return}
   if(t.closest('[data-qsave]')){const text=($('#qtxt').value||'').trim();if(!text)return toast(TX.empty);
     const k=ed.k,en=ent(k);en.prompt=text;en.ps={...ed.ps};en.updatedAt=Date.now();
