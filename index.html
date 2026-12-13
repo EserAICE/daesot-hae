@@ -122,7 +122,7 @@ label.btn{position:relative;overflow:hidden}label.btn input{position:absolute;in
 .sl2{font-size:12px;color:var(--mute);margin:10px 0 6px}
 .sw.hs{width:auto;min-width:58px;height:42px;border-radius:10px;padding:0 10px;border:1px solid var(--rule);font-size:16px}
 .sw.tc{background:var(--paper);color:var(--ink);font-size:17px;width:40px;height:40px}.sw.tc.c-white{background:#555}
-[hidden]{display:none!important}.yh .wx{border:0;background:var(--chip);color:var(--ink);border-radius:10px;padding:1px 8px;font-size:13px;line-height:22px;display:inline-flex;gap:5px;align-items:baseline;max-width:100%;cursor:pointer}.yh .wx small{color:var(--mute);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px}
+[hidden]{display:none!important}.yh .wx{border:0;background:var(--chip);color:var(--ink);border-radius:10px;padding:1px 8px;font-size:13px;line-height:22px;display:inline-flex;gap:5px;align-items:baseline;max-width:100%;cursor:pointer}.yh .wx.add{background:none;border:1px dashed var(--rule);color:var(--mute)}.yh .wx small{color:var(--mute);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px}
 .card.bgd .yh .wx{text-shadow:none}.ink-d .yh .wx{background:rgba(255,255,255,.82);color:#10141f}.ink-d .yh .wx small{color:#3a4252}.ink-l .yh .wx{background:rgba(16,20,31,.6);color:#fff}.ink-l .yh .wx small{color:#dfe3ec}
 .set input[type=checkbox]{width:24px;height:24px;accent-color:var(--acc)}
 @keyframes sl{from{transform:translateX(40px);opacity:.3}to{transform:none;opacity:1}}@keyframes sr{from{transform:translateX(-40px);opacity:.3}to{transform:none;opacity:1}}
@@ -837,36 +837,49 @@ shc.addEventListener('click',async e=>{const t=e.target;let b;
 sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.close()});
 sheet.addEventListener('close',()=>{ed=null});
 
-const WXS={lang:'ko',hi:'최고',lo:'최저',hum:'습도',wind:'바람',dayNote:'그날의 날씨 (지금 위치 기준)',at:d=>d.toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})+' 기록',
+const WXS={lang:'ko',add:'날씨 넣기',loading:'날씨 가져오는 중',approx:'(대략의 위치)',denied:'위치 권한이 꺼져 있어 대략의 위치로 날씨를 넣어요. 정확히 하려면 Chrome 설정 → 사이트 설정 → 위치에서 허용해 주세요',offline:'인터넷에 연결되면 날씨를 넣을 수 있어요',hi:'최고',lo:'최저',hum:'습도',wind:'바람',dayNote:'그날의 날씨 (지금 위치 기준)',at:d=>d.toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})+' 기록',
   noPos:'위치를 허용하면 그날의 날씨가 일기에 자동으로 기록돼요',updated:'지금 날씨로 고쳤어요',fail:'날씨를 가져오지 못했어요',
   codes:[[0,'맑음'],[1,'대체로 맑음'],[2,'구름 조금'],[3,'흐림'],[48,'안개'],[57,'이슬비'],[67,'비'],[77,'눈'],[82,'소나기'],[86,'눈 소나기'],[99,'뇌우']]};
 /* ---------- 날씨 자동 기록 · 손가락으로 넘기기 (weather · swipe) ---------- */
-/* 날씨는 Open-Meteo(열쇠 없이 쓰는 공개 날씨 서비스)에서 받아요. 보내는 것은 대략의 위치(소수 둘째 자리)뿐이고, 일기 내용은 보내지 않아요 */
+/* 날씨는 Open-Meteo(열쇠 없이 쓰는 공개 날씨 서비스)에서 받아요. 보내는 것은 대략의 위치(소수 둘째 자리)뿐이고, 일기 내용은 보내지 않아요.
+   위치 권한이 없거나 응답이 없으면 인터넷 주소로 짐작한 대략의 위치(시·구 수준)를 대신 씁니다 */
 const WXI=c=>c===0?['☀️','🌙']:c<=2?['🌤️','☁️']:c===3?['☁️','☁️']:c<=48?['🌫️','🌫️']:c<=57?['🌦️','🌧️']:c<=67?['🌧️','🌧️']:c<=77?['🌨️','🌨️']:c<=82?['🌦️','🌧️']:c<=86?['🌨️','🌨️']:['⛈️','⛈️'];
 const wxDesc=c=>WXS.codes.find(([n])=>c<=n)?.[1]||'';
 const r0=x=>Math.round(x);
-function wxHTML(k){const w=entries.get(k)?.wx;if(!w||meta.wxOff)return '';
+function wxHTML(k){const e=entries.get(k),w=e?.wx;if(meta.wxOff||k>TK)return '';
+  if(!w)return has(e)?`<button class="wx add" data-wx="${k}" aria-label="${esc(WXS.add)}">${wxBusy[k]?'⏳ '+esc(WXS.loading):'📍 '+esc(WXS.add)}</button>`:'';
   const ic=WXI(w.c)[w.day===0?1:0];
   const main=w.kind==='now'?`${ic} ${r0(w.t)}° ${wxDesc(w.c)}`:`${ic} ${wxDesc(w.c)} ${r0(w.hi)}°/${r0(w.lo)}°`;
-  const tip=[w.hi!=null&&`${WXS.hi} ${r0(w.hi)}°`,w.lo!=null&&`${WXS.lo} ${r0(w.lo)}°`,w.h!=null&&`${WXS.hum} ${r0(w.h)}%`,w.w!=null&&`${WXS.wind} ${(w.w/3.6).toFixed(1)}m/s`,w.place,w.kind==='now'?WXS.at(new Date(w.at)):WXS.dayNote].filter(Boolean).join(' · ');
+  const tip=[w.hi!=null&&`${WXS.hi} ${r0(w.hi)}°`,w.lo!=null&&`${WXS.lo} ${r0(w.lo)}°`,w.h!=null&&`${WXS.hum} ${r0(w.h)}%`,w.w!=null&&`${WXS.wind} ${(w.w/3.6).toFixed(1)}m/s`,w.place&&(w.place+(w.approx?' '+WXS.approx:'')),w.kind==='now'?WXS.at(new Date(w.at)):WXS.dayNote].filter(Boolean).join(' · ');
   return `<button class="wx" data-wx="${k}" title="${esc(tip)}" aria-label="${esc(main+' · '+tip)}">${esc(main)}${w.place?`<small>${esc(w.place)}</small>`:''}</button>`}
 function paintWx(k){const c=document.querySelector(`.card[data-k="${k}"] .yh`);if(!c)return;c.querySelector('.wx')?.remove();const h=wxHTML(k);if(h)c.querySelector('.ago').insertAdjacentHTML('afterend',h)}
 let wxBusy={},wxWarned=false;
-function getPos(){return new Promise((res,rej)=>{if(!navigator.geolocation)return rej(0);navigator.geolocation.getCurrentPosition(p=>res(p.coords),rej,{enableHighAccuracy:false,timeout:10000,maximumAge:30*60e3})})}
-async function wxPlace(lat,lon){try{const j=await (await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=${WXS.lang}`)).json();
-  const a=j.city||j.principalSubdivision||'',b=j.locality&&j.locality!==a?j.locality:'';return [a,b].filter(Boolean).join(' ').slice(0,30)}catch(_){return ''}}
-async function wxPos(){const old=meta.wxPos;
+const timeout=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej('timeout'),ms))]);
+function getPos(){return new Promise((res,rej)=>{if(!navigator.geolocation)return rej('nogeo');navigator.geolocation.getCurrentPosition(p=>res(p.coords),err=>rej(err&&err.code===1?'denied':'fail'),{enableHighAccuracy:false,timeout:12000,maximumAge:30*60e3})})}
+const bdc=async q=>(await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?${q}localityLanguage=${WXS.lang}`)).json();
+const placeOf=j=>{const a=j.city||j.principalSubdivision||'',b=j.locality&&j.locality!==a?j.locality:'';return [a,b].filter(Boolean).join(' ').slice(0,30)};
+async function geoState(){try{return (await navigator.permissions.query({name:'geolocation'})).state}catch(_){return 'prompt'}}
+/* 위치: 휴대폰 위치(허용했을 때) → 안 되면 인터넷 주소로 짐작한 대략의 위치 */
+async function wxPos(manual){const old=meta.wxPos;
+  if(old&&!old.approx&&Date.now()-old.at<3*3600e3)return old;
+  const st=await geoState();
+  if(st!=='denied'){
+    try{const c=await timeout(getPos(),manual?30000:15000),lat=+c.latitude.toFixed(2),lon=+c.longitude.toFixed(2);
+      const same=old&&!old.approx&&Math.abs(old.lat-lat)<.03&&Math.abs(old.lon-lon)<.03;
+      let place=same?old.place:'';if(!place)try{place=placeOf(await bdc(`latitude=${lat}&longitude=${lon}&`))}catch(_){}
+      meta.wxPos={lat,lon,at:Date.now(),place};saveMeta();return meta.wxPos}catch(err){if(err==='denied'&&manual)toast(WXS.denied)}}
+  else if(manual)toast(WXS.denied);
   if(old&&Date.now()-old.at<3*3600e3)return old;
-  try{const c=await getPos(),lat=+c.latitude.toFixed(2),lon=+c.longitude.toFixed(2);
-    const same=old&&Math.abs(old.lat-lat)<.03&&Math.abs(old.lon-lon)<.03;
-    meta.wxPos={lat,lon,at:Date.now(),place:same&&old.place?old.place:await wxPlace(lat,lon)};saveMeta();return meta.wxPos}
-  catch(_){if(old)return old;if(!wxWarned){wxWarned=true;toast(WXS.noPos)}return null}}
+  try{const j=await bdc('');if(typeof j.latitude!=='number')throw 0;
+    meta.wxPos={lat:+j.latitude.toFixed(2),lon:+j.longitude.toFixed(2),at:Date.now(),place:placeOf(j),approx:true};saveMeta();return meta.wxPos}
+  catch(_){return old||null}}
 /* 기록을 남길 때마다: 오늘이면 지금 날씨(30분마다 새로), 지난날이면 그날의 날씨(한 번) */
 async function wxAfterSave(k,force){const e=entries.get(k);
-  if(meta.wxOff||!e||!has(e)||!navigator.onLine||wxBusy[k]||k>TK)return;
+  if(meta.wxOff||!e||!has(e)||wxBusy[k]||k>TK)return;
+  if(!navigator.onLine){if(force)toast(WXS.offline);return}
   const isT=k===TK;if(!force&&e.wx&&(!isT||e.wx.kind==='now'&&Date.now()-e.wx.at<30*60e3))return;
-  wxBusy[k]=true;
-  try{const P=await wxPos();if(!P)return;let w;
+  wxBusy[k]=true;if(!e.wx)paintWx(k);
+  try{const P=await wxPos(force);if(!P)throw 'nopos';let w;
     if(isT){const j=await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${P.lat}&longitude=${P.lon}&current=temperature_2m,weather_code,relative_humidity_2m,wind_speed_10m,is_day&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1`)).json();
       const c=j.current;if(!c||c.weather_code==null)throw 0;
       w={kind:'now',c:c.weather_code,t:c.temperature_2m,h:c.relative_humidity_2m,w:c.wind_speed_10m,day:c.is_day,hi:j.daily?.temperature_2m_max?.[0],lo:j.daily?.temperature_2m_min?.[0]}}
@@ -875,12 +888,12 @@ async function wxAfterSave(k,force){const e=entries.get(k);
         :`https://api.open-meteo.com/v1/forecast?latitude=${P.lat}&longitude=${P.lon}&start_date=${k}&end_date=${k}&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto`;
       const d=(await (await fetch(u)).json()).daily;if(!d||d.weather_code?.[0]==null)throw 0;
       w={kind:'day',c:d.weather_code[0],hi:d.temperature_2m_max[0],lo:d.temperature_2m_min[0]}}
-    w.place=P.place||'';w.at=Date.now();
-    const en=entries.get(k);if(!en)return;en.wx=w;await idb.put('entries',k,{...en});paintWx(k);if(force)toast(WXS.updated)}
+    w.place=P.place||'';w.approx=!!P.approx;w.at=Date.now();
+    const en=entries.get(k);if(!en)return;en.wx=w;await idb.put('entries',k,{...en});if(force)toast(WXS.updated)}
   catch(_){if(force)toast(WXS.fail)}
-  finally{wxBusy[k]=false}}
+  finally{wxBusy[k]=false;paintWx(k)}}
 document.addEventListener('click',e=>{const b=e.target.closest('.wx[data-wx]');if(!b)return;e.stopPropagation();const k=b.dataset.wx;
-  if(k===TK)wxAfterSave(k,true);else toast(b.title)},true);
+  if(k===TK||b.classList.contains('add'))wxAfterSave(k,true);else toast(b.title)},true);
 document.addEventListener('change',e=>{if(e.target.id==='wxon'){meta.wxOff=!e.target.checked;saveMeta();if(!meta.wxOff){meta.wxPos=null;wxAfterSave(TK,true)}render(true)}});
 
 /* 일기 화면에서 왼쪽·오른쪽으로 밀면 어제·내일로 넘어가요 */
