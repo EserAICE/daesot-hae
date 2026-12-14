@@ -127,6 +127,8 @@ label.btn{position:relative;overflow:hidden}label.btn input{position:absolute;in
 .set input[type=checkbox]{width:24px;height:24px;accent-color:var(--acc)}
 @keyframes sl{from{transform:translateX(40px);opacity:.3}to{transform:none;opacity:1}}@keyframes sr{from{transform:translateX(-40px);opacity:.3}to{transform:none;opacity:1}}
 .view.sl{animation:sl .28s ease-out}.view.sr{animation:sr .28s ease-out}.view{touch-action:pan-y pinch-zoom}
+.yh{position:relative;padding-right:72px;min-height:30px}.yh .st{position:absolute;right:0;top:6px;margin:0;line-height:20px}
+.yh:has(.wx)::after{content:"";order:8;flex-basis:100%;height:0}.yh .wx{order:9;white-space:nowrap;overflow:hidden;max-width:100%;height:24px;align-items:center;line-height:24px}
 .wmf{display:flex;gap:8px}.wmf .srch{flex:1;min-width:0}
 .sheetd{width:min(96vw,520px);max-height:88vh;overflow:auto}.sh{padding:18px}.sh h3{font:700 20px/1.2 var(--serif);margin:0 0 10px}
 .sl{font-size:13px;color:var(--mute);margin:16px 0 6px;font-weight:600}
@@ -839,7 +841,7 @@ shc.addEventListener('click',async e=>{const t=e.target;let b;
 sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.close()});
 sheet.addEventListener('close',()=>{ed=null});
 
-const WXS={lang:'en',add:'Add weather',loading:'Getting weather',approx:'(approximate)',denied:'Location is off, so an approximate location is used. To be precise, allow location in Chrome settings → Site settings → Location',offline:'Weather can be added once you’re online',hi:'High',lo:'Low',hum:'Humidity',wind:'Wind',dayNote:'Weather that day (at your current location)',at:d=>'Recorded '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}),
+const WXS={lang:'en',first:'Write at least a word first, then the weather can be added',add:'Add weather',loading:'Getting weather',approx:'(approximate)',denied:'Location is off, so an approximate location is used. To be precise, allow location in Chrome settings → Site settings → Location',offline:'Weather can be added once you’re online',hi:'High',lo:'Low',hum:'Humidity',wind:'Wind',dayNote:'Weather that day (at your current location)',at:d=>'Recorded '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}),
   noPos:'Allow location to record the day’s weather in your diary automatically',updated:'Weather updated',fail:'Couldn’t get the weather',
   codes:[[0,'Clear'],[1,'Mostly clear'],[2,'Partly cloudy'],[3,'Cloudy'],[48,'Fog'],[57,'Drizzle'],[67,'Rain'],[77,'Snow'],[82,'Showers'],[86,'Snow showers'],[99,'Thunderstorm']]};
 /* ---------- 날씨 자동 기록 · 손가락으로 넘기기 (weather · swipe) ---------- */
@@ -849,7 +851,7 @@ const WXI=c=>c===0?['☀️','🌙']:c<=2?['🌤️','☁️']:c===3?['☁️','
 const wxDesc=c=>WXS.codes.find(([n])=>c<=n)?.[1]||'';
 const r0=x=>Math.round(x);
 function wxHTML(k){const e=entries.get(k),w=e?.wx;if(meta.wxOff||k>TK)return '';
-  if(!w)return has(e)?`<button class="wx add" data-wx="${k}" aria-label="${esc(WXS.add)}">${wxBusy[k]?'⏳ '+esc(WXS.loading):'📍 '+esc(WXS.add)}</button>`:'';
+  if(!w)return `<button class="wx add" data-wx="${k}" aria-label="${esc(WXS.add)}">${wxBusy[k]?'… '+esc(WXS.loading):'📍 '+esc(WXS.add)}</button>`;
   const ic=WXI(w.c)[w.day===0?1:0];
   const main=w.kind==='now'?`${ic} ${r0(w.t)}° ${wxDesc(w.c)}`:`${ic} ${wxDesc(w.c)} ${r0(w.hi)}°/${r0(w.lo)}°`;
   const tip=[w.hi!=null&&`${WXS.hi} ${r0(w.hi)}°`,w.lo!=null&&`${WXS.lo} ${r0(w.lo)}°`,w.h!=null&&`${WXS.hum} ${r0(w.h)}%`,w.w!=null&&`${WXS.wind} ${(w.w/3.6).toFixed(1)}m/s`,w.place&&(w.place+(w.approx?' '+WXS.approx:'')),w.kind==='now'?WXS.at(new Date(w.at)):WXS.dayNote].filter(Boolean).join(' · ');
@@ -895,6 +897,7 @@ async function wxAfterSave(k,force){const e=entries.get(k);
   catch(_){if(force)toast(WXS.fail)}
   finally{wxBusy[k]=false;paintWx(k)}}
 document.addEventListener('click',e=>{const b=e.target.closest('.wx[data-wx]');if(!b)return;e.stopPropagation();const k=b.dataset.wx;
+  if(b.classList.contains('add')&&!has(entries.get(k)))return toast(WXS.first);
   if(k===TK||b.classList.contains('add'))wxAfterSave(k,true);else toast(b.title)},true);
 document.addEventListener('change',e=>{if(e.target.id==='wxon'){meta.wxOff=!e.target.checked;saveMeta();if(!meta.wxOff){meta.wxPos=null;wxAfterSave(TK,true)}render(true)}});
 
