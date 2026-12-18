@@ -852,7 +852,7 @@ function openBg(k){const e=ent(k),rec=recommend(k).slice(0,3),pics=e.files.filte
   <div class="btns"><button class="btn" data-shx>${TX.done}</button></div></div>`;
   shc.dataset.k=k;for(const t of shc.querySelectorAll('[data-th]'))t.style.backgroundImage=`url("${thURI(t.dataset.th)}")`;hydrate(shc);
   paintLayer($('#bgpv'),e.bg||'',opOf(e));paintSlots();sheet.showModal();
-  const mb=$('#wmmore');if(mb&&'IntersectionObserver'in window)new IntersectionObserver(es=>{if(es[0].isIntersecting&&!mb.hidden)webSearch('',true)},{root:sheet,rootMargin:'300px'}).observe(mb);
+  const mb=$('#wmmore');if(mb&&'IntersectionObserver'in window)new IntersectionObserver(es=>{if(es[0].isIntersecting&&!mb.hidden&&shc.querySelectorAll('#wmres .wt').length>=9&&Date.now()-(ws.auto||0)>2000){ws.auto=Date.now();webSearch('',true)}},{root:sheet,rootMargin:'300px'}).observe(mb);
 }
 /* 배경 정하기: 사진첩·인터넷에서 가져온 그림은 배경 전용으로 이 기기에 보관하고, 바꾸면 예전 것은 지웁니다 */
 async function setBg(k,v,credit,keepCol){const en=ent(k),old=en.bg||'';
@@ -884,14 +884,14 @@ const SRC={
         credit:[String(r.creator||'').slice(0,60),L(r),(r.source||r.provider||'')+' · Openverse'].filter(Boolean).join(' · ')}))}}},
   wm:{async get(q,pg){const j=await (await fetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=40&gsroffset='+(pg-1)*40+'&prop=imageinfo&iiprop=url|extmetadata|mime|size&iiurlwidth=1280&gsrsearch='+encodeURIComponent(q+' filetype:bitmap'))).json();
       return {more:!!j.continue,items:Object.values(j?.query?.pages||{}).sort((a,b)=>(a.index||0)-(b.index||0)).map(p=>{const ii=p.imageinfo?.[0]||{},md=ii.extmetadata||{};
-        return {th:(ii.thumburl||'').replace(/\/1280px-/,'/480px-'),dl:[ii.thumburl],mime:ii.mime||'',w:ii.width,h:ii.height,credit:[strip(md.Artist?.value).slice(0,60),strip(md.LicenseShortName?.value),'Wikimedia Commons'].filter(Boolean).join(' · ')}})
+        return {th:(ii.thumburl||'').replace(/\/1280px-/,'/500px-'),dl:[ii.thumburl],mime:ii.mime||'',w:ii.width,h:ii.height,credit:[strip(md.Artist?.value).slice(0,60),strip(md.LicenseShortName?.value),'Wikimedia Commons'].filter(Boolean).join(' · ')}})
         .filter(x=>/^https:\/\//.test(x.dl[0]||'')&&/jpeg|png|webp/.test(x.mime))}}},
   nasa:{async get(q,pg){const j=await (await fetch(`https://images-api.nasa.gov/search?q=${encodeURIComponent(q)}&media_type=image&page=${pg}&page_size=40`)).json();const c=j.collection||{};
       return {more:(c.links||[]).some(l=>l.rel==='next'),items:(c.items||[]).map(it=>{const d=it.data?.[0]||{},th=(it.links||[]).find(l=>l.rel==='preview')?.href||it.links?.[0]?.href||'';const id=d.nasa_id;
         return {th,dl:id?[`https://images-assets.nasa.gov/image/${id}/${id}~large.jpg`,`https://images-assets.nasa.gov/image/${id}/${id}~medium.jpg`,th]:[th],credit:[String(d.title||'').slice(0,50),d.photographer||d.center,'NASA'].filter(Boolean).join(' · ')}}).filter(x=>/^https:/.test(x.th))}}},
   ai:{async get(q,pg){const j=await (await fetch(`https://api.artic.edu/api/v1/artworks/search?q=${encodeURIComponent(q)}&page=${pg}&limit=30&fields=id,title,image_id,artist_title,thumbnail&query[term][is_public_domain]=true`)).json();
       const base=j?.config?.iiif_url||'https://www.artic.edu/iiif/2';
-      return {more:(j?.pagination?.current_page||pg)<(j?.pagination?.total_pages||0),items:(j.data||[]).filter(a=>a.image_id).map(a=>({th:`${base}/${a.image_id}/full/400,/0/default.jpg`,dl:[`${base}/${a.image_id}/full/1200,/0/default.jpg`,`${base}/${a.image_id}/full/843,/0/default.jpg`],w:a.thumbnail?.width,h:a.thumbnail?.height,
+      return {more:(j?.pagination?.current_page||pg)<(j?.pagination?.total_pages||0),items:(j.data||[]).filter(a=>a.image_id).map(a=>({th:`${base}/${a.image_id}/full/400,/0/default.jpg`,dl:[`${base}/${a.image_id}/full/843,/0/default.jpg`],w:a.thumbnail?.width,h:a.thumbnail?.height,
         credit:[String(a.title||'').slice(0,50),a.artist_title,'Public Domain · Art Institute of Chicago'].filter(Boolean).join(' · ')}))}}},
   cma:{async get(q,pg){const j=await (await fetch(`https://openaccess-api.clevelandart.org/api/artworks/?q=${encodeURIComponent(q)}&has_image=1&cc0=1&limit=30&skip=${(pg-1)*30}`)).json();
       return {more:pg*30<(j.info?.total||0),items:(j.data||[]).filter(a=>a.images?.web?.url).map(a=>({th:a.images.web.url,dl:[a.images.web.url],w:+a.images.web.width,h:+a.images.web.height,
@@ -927,11 +927,16 @@ async function webSearch(q,next){const box=$('#wmres'),msg=$('#wmmsg'),mb=$('#wm
   for(const g of got)g.items=g.items.filter(x=>shapeOk(x)&&!ws.seen.has(x.th)&&ws.seen.add(x.th));
   const add=[],L=Math.max(0,...got.map(g=>g.items.length));for(let i=0;i<L;i++)for(const g of got)if(g.items[i])add.push(g.items[i]);
   const start=ws.items.length;ws.items.push(...add);
-  box.insertAdjacentHTML('beforeend',add.map((x,i)=>`<button class="tile wt" data-wm="${start+i}" title="${esc(x.credit)}"><img src="${esc(x.th)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></button>`).join(''));
+  box.insertAdjacentHTML('beforeend',add.map((x,i)=>`<button class="tile wt" data-wm="${start+i}" title="${esc(x.credit)}"><img src="${esc(x.th)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-f="0"></button>`).join(''));
   const anyMore=Object.values(ws.more).some(Boolean);mb.hidden=!anyMore;
-  msg.textContent=!ws.items.length?(got.length?TX.noResult:TX.webFail):TX.webPick.replace('{n}',ws.items.length)+(ws.vars.length>1?' ('+ws.vars.join(' + ')+')':'');
+  if(ws.pg===1&&add.length)msg.scrollIntoView({block:'start',behavior:'smooth'});
+  msg.textContent=!ws.items.length?(got.length?TX.noResult:TX.webFail):TX.webPick.replace('{n}',box.querySelectorAll('.wt').length)+(ws.vars.length>1?' ('+ws.vars.join(' + ')+')':'');
 }
 
+shc.addEventListener('error',e=>{const im=e.target;if(im.tagName!=='IMG'||!im.closest('.wt'))return;const btn=im.closest('.wt'),x=ws.items[+btn.dataset.wm];
+  const list=x?[...new Set([x.th,...(x.dl||[])].filter(Boolean))]:[],f=+im.dataset.f+1;
+  if(list[f]){im.dataset.f=f;im.src=list[f];return}
+  btn.remove();clearTimeout(ws.cT);ws.cT=setTimeout(()=>{const m=$('#wmmsg'),n=shc.querySelectorAll('#wmres .wt').length;if(m&&!ws.busy)m.textContent=n?TX.webPick.replace('{n}',n)+(ws.vars?.length>1?' ('+ws.vars.join(' + ')+')':''):TX.noResult},400)},true);
 async function pickWeb(i){const x=ws.items[i],msg=$('#wmmsg');if(!x)return;msg.textContent=TX.downloading;
   for(const u of x.dl.filter(Boolean)){try{const r=await fetch(u,{referrerPolicy:'no-referrer'});if(!r.ok)continue;const bl=await r.blob();if(!/^image\//.test(bl.type)||bl.size<200)continue;
     await importBlob(shc.dataset.k,bl,x.credit);msg.textContent=TX.webDone;shc.querySelectorAll('.wt.on').forEach(t=>t.classList.remove('on'));shc.querySelector(`[data-wm="${i}"]`)?.classList.add('on');return}catch(_){}}
