@@ -863,9 +863,14 @@ async function setBg(k,v,credit,keepCol){const en=ent(k),old=en.bg||'';
     shc.querySelectorAll('.tile').forEach(t=>t.classList.toggle('on',t.dataset.setbg===v))}
   const c=document.querySelector(`.card[data-k="${k}"]`);if(c){paintLayer(c,v,opOf(en));updFoot(k)}
 }
+/* 큰 사진은 긴 변 1600px로 줄여 저장해요. 배경으로는 충분하고, 앱이 훨씬 가벼워져요 */
+async function shrink(blob){if(blob.size<700e3)return blob;
+  try{const bm=await createImageBitmap(blob),sc=Math.min(1,1600/Math.max(bm.width,bm.height));if(sc>=1&&blob.size<2e6){bm.close?.();return blob}
+    const c=document.createElement('canvas');c.width=Math.round(bm.width*sc);c.height=Math.round(bm.height*sc);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);bm.close?.();
+    const out=await new Promise(r=>c.toBlob(r,'image/jpeg',.86));return out&&out.size<blob.size?out:blob}catch(_){return blob}}
 async function importBlob(k,blob,credit){
   if(!blob||!/^image\//.test(blob.type||'image/'))return toast(TX.notImage);
-  try{const id=uid();await navigator.storage?.persist?.().catch(()=>{});await idb.put('files',id,{blob,name:'background',type:blob.type||'image/jpeg',size:blob.size,bgOnly:true});await pick(k,'img:'+id,credit)}
+  try{blob=await shrink(blob);const id=uid();await navigator.storage?.persist?.().catch(()=>{});await idb.put('files',id,{blob,name:'background',type:blob.type||'image/jpeg',size:blob.size,bgOnly:true});await pick(k,'img:'+id,credit)}
   catch(err){toast(err?.name==='QuotaExceededError'?TX.full:TX.saveFail)}
 }
 /* 인터넷 배경 찾기: 열쇠 없이 쓰는 공개 사진·그림 모음 세 곳을 함께 찾습니다.
@@ -875,35 +880,39 @@ const toEn=q=>q.trim().split(/\s+/).map(w=>KO2EN[w]||KO2EN[w.replace(/(에서|�
 const strip=h=>{const d=document.createElement('div');d.innerHTML=String(h||'');return (d.textContent||'').replace(/\s+/g,' ').trim()};
 const SHP=()=>ws.shape||'any';
 const keyOf=n=>(meta.keys||{})[n]||'';
+/* 시간 제한이 있는 요청: 느린 곳 하나가 전체를 붙잡지 않게 해요 */
+const tf=(u,o={},ms=8000)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);return fetch(u,{...o,signal:c.signal}).finally(()=>clearTimeout(t))};
+/* 한국어 그대로 찾아서 의미 있는 곳(오픈버스·위키미디어)만 한국어로도 찾아요 */
+const KOOK={ov:1,wm:1};
 const SRC={
   ov:{async get(q,pg){/* 한 번에 두 쪽(40장)씩 */
-      const one=async p=>(await fetch(`https://api.openverse.org/v1/images/?q=${encodeURIComponent(q)}&page=${p}&page_size=20&mature=false${SHP()==='any'?'':'&aspect_ratio='+(SHP()==='wide'?'wide':'tall')}`)).json();
-      const js=(await Promise.allSettled([one(pg*2-1),one(pg*2)])).filter(r=>r.status==='fulfilled').map(r=>r.value);if(!js.length)throw 0;
+      const one=async p=>(await tf(`https://api.openverse.org/v1/images/?q=${encodeURIComponent(q)}&page=${p}&page_size=20&mature=false${SHP()==='any'?'':'&aspect_ratio='+(SHP()==='wide'?'wide':'tall')}`)).json();
+      const js=(await Promise.allSettled([one(pg)])).filter(r=>r.status==='fulfilled').map(r=>r.value);if(!js.length)throw 0;
       const L=r=>r.license==='pdm'?'Public Domain':r.license==='cc0'?'CC0':'CC '+String(r.license||'').toUpperCase()+(r.license_version?' '+r.license_version:'');
-      return {more:pg*2<(js[0].page_count||0),items:js.flatMap(j=>j.results||[]).filter(r=>r.thumbnail).map(r=>({th:r.thumbnail,dl:[r.url,r.thumbnail+'?full_size=true',r.thumbnail],w:r.width,h:r.height,
+      return {more:pg<(js[0].page_count||0),items:js.flatMap(j=>j.results||[]).filter(r=>r.thumbnail).map(r=>({th:r.thumbnail,dl:[r.url,r.thumbnail],w:r.width,h:r.height,
         credit:[String(r.creator||'').slice(0,60),L(r),(r.source||r.provider||'')+' · Openverse'].filter(Boolean).join(' · ')}))}}},
-  wm:{async get(q,pg){const j=await (await fetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=40&gsroffset='+(pg-1)*40+'&prop=imageinfo&iiprop=url|extmetadata|mime|size&iiurlwidth=1280&gsrsearch='+encodeURIComponent(q+' filetype:bitmap'))).json();
+  wm:{async get(q,pg){const j=await (await tf('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=30&gsroffset='+(pg-1)*30+'&prop=imageinfo&iiprop=url|extmetadata|mime|size&iiurlwidth=1280&gsrsearch='+encodeURIComponent(q+' filetype:bitmap'))).json();
       return {more:!!j.continue,items:Object.values(j?.query?.pages||{}).sort((a,b)=>(a.index||0)-(b.index||0)).map(p=>{const ii=p.imageinfo?.[0]||{},md=ii.extmetadata||{};
         return {th:(ii.thumburl||'').replace(/\/1280px-/,'/500px-'),dl:[ii.thumburl],mime:ii.mime||'',w:ii.width,h:ii.height,credit:[strip(md.Artist?.value).slice(0,60),strip(md.LicenseShortName?.value),'Wikimedia Commons'].filter(Boolean).join(' · ')}})
         .filter(x=>/^https:\/\//.test(x.dl[0]||'')&&/jpeg|png|webp/.test(x.mime))}}},
-  nasa:{async get(q,pg){const j=await (await fetch(`https://images-api.nasa.gov/search?q=${encodeURIComponent(q)}&media_type=image&page=${pg}&page_size=40`)).json();const c=j.collection||{};
+  nasa:{async get(q,pg){const j=await (await tf(`https://images-api.nasa.gov/search?q=${encodeURIComponent(q)}&media_type=image&page=${pg}&page_size=24`)).json();const c=j.collection||{};
       return {more:(c.links||[]).some(l=>l.rel==='next'),items:(c.items||[]).map(it=>{const d=it.data?.[0]||{},th=(it.links||[]).find(l=>l.rel==='preview')?.href||it.links?.[0]?.href||'';const id=d.nasa_id;
         return {th,dl:id?[`https://images-assets.nasa.gov/image/${id}/${id}~large.jpg`,`https://images-assets.nasa.gov/image/${id}/${id}~medium.jpg`,th]:[th],credit:[String(d.title||'').slice(0,50),d.photographer||d.center,'NASA'].filter(Boolean).join(' · ')}}).filter(x=>/^https:/.test(x.th))}}},
-  ai:{async get(q,pg){const j=await (await fetch(`https://api.artic.edu/api/v1/artworks/search?q=${encodeURIComponent(q)}&page=${pg}&limit=30&fields=id,title,image_id,artist_title,thumbnail&query[term][is_public_domain]=true`)).json();
+  ai:{async get(q,pg){const j=await (await tf(`https://api.artic.edu/api/v1/artworks/search?q=${encodeURIComponent(q)}&page=${pg}&limit=20&fields=id,title,image_id,artist_title,thumbnail&query[term][is_public_domain]=true`)).json();
       const base=j?.config?.iiif_url||'https://www.artic.edu/iiif/2';
       return {more:(j?.pagination?.current_page||pg)<(j?.pagination?.total_pages||0),items:(j.data||[]).filter(a=>a.image_id).map(a=>({th:`${base}/${a.image_id}/full/400,/0/default.jpg`,dl:[`${base}/${a.image_id}/full/843,/0/default.jpg`],w:a.thumbnail?.width,h:a.thumbnail?.height,
         credit:[String(a.title||'').slice(0,50),a.artist_title,'Public Domain · Art Institute of Chicago'].filter(Boolean).join(' · ')}))}}},
-  cma:{async get(q,pg){const j=await (await fetch(`https://openaccess-api.clevelandart.org/api/artworks/?q=${encodeURIComponent(q)}&has_image=1&cc0=1&limit=30&skip=${(pg-1)*30}`)).json();
-      return {more:pg*30<(j.info?.total||0),items:(j.data||[]).filter(a=>a.images?.web?.url).map(a=>({th:a.images.web.url,dl:[a.images.web.url],w:+a.images.web.width,h:+a.images.web.height,
+  cma:{async get(q,pg){const j=await (await tf(`https://openaccess-api.clevelandart.org/api/artworks/?q=${encodeURIComponent(q)}&has_image=1&cc0=1&limit=20&skip=${(pg-1)*20}`)).json();
+      return {more:pg*20<(j.info?.total||0),items:(j.data||[]).filter(a=>a.images?.web?.url).map(a=>({th:a.images.web.url,dl:[a.images.web.url],w:+a.images.web.width,h:+a.images.web.height,
         credit:[String(a.title||'').slice(0,50),String(a.creators?.[0]?.description||'').split('(')[0].trim(),'CC0 · Cleveland Museum of Art'].filter(Boolean).join(' · ')}))}}},
   met:{async get(q,pg){/* 메트로폴리탄 미술관: 번호를 먼저 받고 한 쪽에 18점씩 자세히 불러와요 */
-      ws.met=ws.met||{};if(!ws.met[q]){const j=await (await fetch(`https://collectionapi.metmuseum.org/public/collection/v1/search?hasImages=true&q=${encodeURIComponent(q)}`)).json();ws.met[q]=j.objectIDs||[]}
-      const mids=ws.met[q],ids=mids.slice((pg-1)*18,pg*18);
-      const objs=(await Promise.allSettled(ids.map(id=>fetch(`https://collectionapi.metmuseum.org/public/collection/v1/objects/${id}`).then(r=>r.json())))).filter(r=>r.status==='fulfilled').map(r=>r.value);
-      return {more:pg*18<mids.length,items:objs.filter(o=>o.isPublicDomain&&o.primaryImageSmall).map(o=>({th:o.primaryImageSmall,dl:[o.primaryImage,o.primaryImageSmall],credit:[String(o.title||'').slice(0,50),o.artistDisplayName,'Public Domain · The Met'].filter(Boolean).join(' · ')}))}}},
-  px:{key:'pexels',async get(q,pg){const k=keyOf('pexels');const j=await (await fetch(`https://api.pexels.com/v1/search?query=${encodeURIComponent(q)}&per_page=40&page=${pg}${SHP()==='any'?'':'&orientation='+(SHP()==='wide'?'landscape':'portrait')}`,{headers:{Authorization:k}})).json();
+      ws.met=ws.met||{};if(!ws.met[q]){const j=await (await tf(`https://collectionapi.metmuseum.org/public/collection/v1/search?hasImages=true&q=${encodeURIComponent(q)}`)).json();ws.met[q]=j.objectIDs||[]}
+      const mids=ws.met[q],ids=mids.slice((pg-1)*8,pg*8);
+      const objs=(await Promise.allSettled(ids.map(id=>tf(`https://collectionapi.metmuseum.org/public/collection/v1/objects/${id}`).then(r=>r.json())))).filter(r=>r.status==='fulfilled').map(r=>r.value);
+      return {more:pg*8<mids.length,items:objs.filter(o=>o.isPublicDomain&&o.primaryImageSmall).map(o=>({th:o.primaryImageSmall,dl:[o.primaryImageSmall,o.primaryImage],credit:[String(o.title||'').slice(0,50),o.artistDisplayName,'Public Domain · The Met'].filter(Boolean).join(' · ')}))}}},
+  px:{key:'pexels',async get(q,pg){const k=keyOf('pexels');const j=await (await tf(`https://api.pexels.com/v1/search?query=${encodeURIComponent(q)}&per_page=40&page=${pg}${SHP()==='any'?'':'&orientation='+(SHP()==='wide'?'landscape':'portrait')}`,{headers:{Authorization:k}})).json();
       return {more:!!j.next_page,items:(j.photos||[]).map(p=>({th:p.src?.medium,dl:[p.src?.large2x,p.src?.large,p.src?.medium],w:p.width,h:p.height,credit:[p.photographer,'Pexels'].filter(Boolean).join(' · ')}))}}},
-  pb:{key:'pixabay',async get(q,pg){const k=keyOf('pixabay');const j=await (await fetch(`https://pixabay.com/api/?key=${encodeURIComponent(k)}&q=${encodeURIComponent(q.slice(0,100))}&image_type=photo&per_page=50&page=${pg}&safesearch=true${SHP()==='any'?'':'&orientation='+(SHP()==='wide'?'horizontal':'vertical')}`)).json();
+  pb:{key:'pixabay',async get(q,pg){const k=keyOf('pixabay');const j=await (await tf(`https://pixabay.com/api/?key=${encodeURIComponent(k)}&q=${encodeURIComponent(q.slice(0,100))}&image_type=photo&per_page=50&page=${pg}&safesearch=true${SHP()==='any'?'':'&orientation='+(SHP()==='wide'?'horizontal':'vertical')}`)).json();
       return {more:pg*50<Math.min(500,j.totalHits||0),items:(j.hits||[]).map(h=>({th:h.webformatURL,dl:[h.largeImageURL,h.webformatURL],w:h.imageWidth,h:h.imageHeight,credit:[h.user,'Pixabay'].filter(Boolean).join(' · ')}))}}},
 };
 const SRCN=()=>({all:TX.srcAll,ov:TX.srcOv,wm:TX.srcWm,nasa:TX.srcNasa,ai:TX.srcAi,met:TX.srcMet,cma:TX.srcCma,px:'Pexels',pb:'Pixabay'});
@@ -914,23 +923,24 @@ const shapeOk=x=>ws.shape==='any'||!x.w||!x.h||(ws.shape==='wide'?x.w>=x.h*1.05:
 /* 한국어로 찾으면 영어로 바꾼 말과 한국어 그대로를 함께 찾아요. 각 곳·각 말마다 다음 쪽을 따로 챙겨요 */
 const qVars=q=>{const en=toEn(q);return /[가-힣]/.test(q)&&en.toLowerCase()!==q.toLowerCase()?[...new Set([en.replace(/[가-힣]+/g,' ').replace(/\s+/g,' ').trim(),q].filter(Boolean))]:[en]};
 async function webSearch(q,next){const box=$('#wmres'),msg=$('#wmmsg'),mb=$('#wmmore');if(!box)return;
-  if(!next){q=(q||'').trim();if(!q)return;ws={q,src:ws.src,shape:ws.shape,pg:0,items:[],seen:new Set,more:{},busy:false,vars:qVars(q)};box.innerHTML='';for(const s of srcList())ws.vars.forEach((v,i)=>ws.more[s+'|'+i]=true)}
+  if(!next){q=(q||'').trim();if(!q)return;ws={q,src:ws.src,shape:ws.shape,pg:0,items:[],seen:new Set,more:{},busy:false,vars:qVars(q),met:ws.met};box.innerHTML='';
+    for(const s of srcList())ws.vars.forEach((v,i)=>{if(i===0||KOOK[s])ws.more[s+'|'+i]=true})}
   if(ws.busy)return;if(!navigator.onLine){msg.textContent=TX.needNet;return}
-  ws.busy=true;ws.pg++;msg.textContent=TX.searching;mb.hidden=true;const my=ws;
-  const jobs=[];for(const s of srcList())ws.vars.forEach((v,i)=>{if(ws.more[s+'|'+i])jobs.push(SRC[s].get(v,ws.pg).then(r=>({key:s+'|'+i,...r})))});
-  const res=await Promise.allSettled(jobs);
+  ws.busy=true;ws.pg++;msg.textContent=TX.searching;mb.hidden=true;const my=ws,pg=ws.pg;let first=true;
+  const note=()=>ws.vars.length>1?' ('+ws.vars.join(' + ')+')':'';
+  /* 답이 온 곳부터 바로 보여 줘요. 같은 사진은 한 번만 */
+  const show=(key,r)=>{if(my!==ws)return;ws.more[key]=r.more&&r.items.length>0;
+    const add=r.items.filter(x=>shapeOk(x)&&!ws.seen.has(x.th)&&ws.seen.add(x.th));if(!add.length)return;
+    const start=ws.items.length;ws.items.push(...add);
+    box.insertAdjacentHTML('beforeend',add.map((x,i)=>`<button class="tile wt" data-wm="${start+i}" title="${esc(x.credit)}"><img src="${esc(x.th)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-f="0"></button>`).join(''));
+    msg.textContent=TX.webPick.replace('{n}',box.querySelectorAll('.wt').length)+note();
+    if(pg===1&&first){first=false;msg.scrollIntoView({block:'start',behavior:'smooth'})}};
+  const jobs=[];for(const s of srcList())ws.vars.forEach((v,i)=>{const key=s+'|'+i;if(!ws.more[key])return;
+    jobs.push(Promise.race([SRC[s].get(v,pg),new Promise((_,rj)=>setTimeout(()=>rj('slow'),12000))]).then(r=>show(key,r),()=>{if(my===ws)ws.more[key]=false}))});
+  await Promise.all(jobs);
   if(my!==ws)return;ws.busy=false;
-  const got=res.filter(r=>r.status==='fulfilled').map(r=>r.value);
-  for(const k of Object.keys(ws.more))if(!got.some(g=>g.key===k))ws.more[k]=false;
-  for(const g of got)ws.more[g.key]=g.more&&g.items.length>0;
-  /* 여러 곳의 결과를 번갈아 섞고, 같은 사진은 한 번만 보여 줍니다 */
-  for(const g of got)g.items=g.items.filter(x=>shapeOk(x)&&!ws.seen.has(x.th)&&ws.seen.add(x.th));
-  const add=[],L=Math.max(0,...got.map(g=>g.items.length));for(let i=0;i<L;i++)for(const g of got)if(g.items[i])add.push(g.items[i]);
-  const start=ws.items.length;ws.items.push(...add);
-  box.insertAdjacentHTML('beforeend',add.map((x,i)=>`<button class="tile wt" data-wm="${start+i}" title="${esc(x.credit)}"><img src="${esc(x.th)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-f="0"></button>`).join(''));
-  const anyMore=Object.values(ws.more).some(Boolean);mb.hidden=!anyMore;
-  if(ws.pg===1&&add.length)msg.scrollIntoView({block:'start',behavior:'smooth'});
-  msg.textContent=!ws.items.length?(got.length?TX.noResult:TX.webFail):TX.webPick.replace('{n}',box.querySelectorAll('.wt').length)+(ws.vars.length>1?' ('+ws.vars.join(' + ')+')':'');
+  mb.hidden=!Object.values(ws.more).some(Boolean);
+  const n=box.querySelectorAll('.wt').length;msg.textContent=n?TX.webPick.replace('{n}',n)+note():(Object.keys(ws.more).length?TX.noResult:TX.webFail);
 }
 
 shc.addEventListener('error',e=>{const im=e.target;if(im.tagName!=='IMG'||!im.closest('.wt'))return;const btn=im.closest('.wt'),x=ws.items[+btn.dataset.wm];
@@ -938,7 +948,7 @@ shc.addEventListener('error',e=>{const im=e.target;if(im.tagName!=='IMG'||!im.cl
   if(list[f]){im.dataset.f=f;im.src=list[f];return}
   btn.remove();clearTimeout(ws.cT);ws.cT=setTimeout(()=>{const m=$('#wmmsg'),n=shc.querySelectorAll('#wmres .wt').length;if(m&&!ws.busy)m.textContent=n?TX.webPick.replace('{n}',n)+(ws.vars?.length>1?' ('+ws.vars.join(' + ')+')':''):TX.noResult},400)},true);
 async function pickWeb(i){const x=ws.items[i],msg=$('#wmmsg');if(!x)return;msg.textContent=TX.downloading;
-  for(const u of x.dl.filter(Boolean)){try{const r=await fetch(u,{referrerPolicy:'no-referrer'});if(!r.ok)continue;const bl=await r.blob();if(!/^image\//.test(bl.type)||bl.size<200)continue;
+  for(const u of x.dl.filter(Boolean)){try{const r=await tf(u,{referrerPolicy:'no-referrer'},15000);if(!r.ok)continue;const bl=await r.blob();if(!/^image\//.test(bl.type)||bl.size<200)continue;
     await importBlob(shc.dataset.k,bl,x.credit);msg.textContent=TX.webDone;shc.querySelectorAll('.wt.on').forEach(t=>t.classList.remove('on'));shc.querySelector(`[data-wm="${i}"]`)?.classList.add('on');return}catch(_){}}
   msg.textContent=TX.webFail}
 shc.addEventListener('submit',e=>{if(e.target.id==='wmf'){e.preventDefault();webSearch($('#wmq').value)}});
