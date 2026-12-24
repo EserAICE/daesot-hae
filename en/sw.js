@@ -1,7 +1,7 @@
 // Five Years — offline service worker. Bump VERSION whenever the app changes.
-const VERSION = 'five-years-v18';
+const VERSION = 'five-years-v19';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './gowun-batang-700.woff2',
-  './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
+  './icon-192-v2.png', './icon-512-v2.png', './icon-maskable-512-v2.png', './apple-touch-icon-v2.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

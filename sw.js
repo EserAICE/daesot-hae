@@ -1,7 +1,7 @@
 // 다섯 해 — 오프라인 서비스 워커. 앱을 고치면 VERSION을 올려 주세요.
-const VERSION = 'daseot-hae-v19';
+const VERSION = 'daseot-hae-v20';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './gowun-batang-700.woff2',
-  './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
+  './icon-192-v2.png', './icon-512-v2.png', './icon-maskable-512-v2.png', './apple-touch-icon-v2.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
